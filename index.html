@@ -10,16 +10,34 @@ body{background:#0a0a0a;color:#fff;text-align:center;padding:20px 15px 50px}
 .header{background:linear-gradient(135deg,#FFD700,#FFA500,#00ff88);padding:25px 15px;border-radius:18px;color:#000}
 .header h1{font-size:32px}
 .header p{font-weight:bold;margin-top:5px}
+.top3{display:flex;gap:10px;max-width:420px;margin:15px auto}
+.top3 div{flex:1;padding:15px 5px;border-radius:14px}
+.verde{background:#0d2a16;border:2px solid #00ff88}
+.vermelho{background:#2a0d0d;border:2px solid #ff4444}
+.azul{background:#0d1a2a;border:2px solid #00bfff}
+.top3 small{font-size:12px;font-weight:900}
+.top3 b{font-size:19px;display:block;margin-top:5px}
 .card{background:#1a1a1a;padding:18px;border-radius:14px;max-width:420px;margin:15px auto;border-left:5px solid #FFD700}
 .big{font-size:42px;font-weight:900;color:#00ff88}
 .meta{font-size:22px;font-weight:900;color:#FFD700}
-input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18px;margin:8px 0}
-.btn{background:#00ff88;color:#000;padding:20px;font-size:22px;font-weight:900;border:none;border-radius:14px;width:100%;max-width:420px;cursor:pointer;box-shadow:0 5px 0 #00aa55}
+input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18px;margin:8px 0;background:#fff;color:#000}
+.btn{padding:20px;font-size:20px;font-weight:900;border:none;border-radius:14px;width:100%;max-width:420px;cursor:pointer;margin-top:8px}
+.btn-verde{background:#00ff88;color:#000;box-shadow:0 5px 0 #00aa55}
+.btn-laranja{background:#ff8800;color:#000;box-shadow:0 5px 0 #aa5500}
+.btn-roxo{background:#c44dff;color:#fff;box-shadow:0 5px 0 #7a00aa}
 .btn:active{transform:translateY(3px);box-shadow:none}
 .btn2{background:#FFD700;color:#000;padding:14px;font-size:16px;font-weight:900;border:none;border-radius:10px;width:100%;max-width:420px;cursor:pointer;margin-top:10px}
 .frase{background:#0d2a16;border:2px solid #00ff88;padding:18px;border-radius:14px;max-width:420px;margin:15px auto;font-size:19px;font-weight:bold;min-height:70px}
 .hist{text-align:left;max-width:420px;margin:15px auto;background:#111;padding:15px;border-radius:12px}
-.hist div{padding:8px 0;border-bottom:1px solid #222;display:flex;justify-content:space-between}
+.hist div{padding:10px 0;border-bottom:1px solid #222;display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:12px;padding:3px 7px;border-radius:20px;color:#fff;white-space:nowrap}
+.tag-e{background:#00aa55}
+.tag-m{background:#ff8800;color:#000}
+.tag-p{background:#c44dff}
+.legenda{max-width:420px;margin:10px auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:12px;font-weight:bold}
+.legenda span{padding:6px 10px;border-radius:20px}
+.detalhe{max-width:420px;margin:0 auto;display:flex;gap:10px;font-size:13px}
+.detalhe div{flex:1;background:#1a1a1a;padding:10px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -29,8 +47,25 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <p>Você vende no sol, o app conta seu dindim!</p>
 </div>
 
+<div class="top3">
+<div class="verde"><small>🟢 ENTROU</small><b id="tEntrou">R$ 0,00</b></div>
+<div class="vermelho"><small>🔴 SAIU</small><b id="tSaiu">R$ 0,00</b></div>
+<div class="azul"><small>🔵 SOBROU</small><b id="tSobrou">R$ 0,00</b></div>
+</div>
+
+<div class="detalhe">
+<div>🧊 Material<br><b id="tMat">R$ 0,00</b></div>
+<div>👤 Pessoal / Recorr.<br><b id="tPes">R$ 0,00</b></div>
+</div>
+
+<div class="legenda">
+<span style="background:#00aa55">🟢 ENTROU = Dinheiro que chegou</span>
+<span style="background:#ff8800;color:#000">🟠 MATERIAL = Gelo, sacola, mercadoria</span>
+<span style="background:#c44dff">🟣 PESSOAL = Lanche, ônibus, conta do mês</span>
+</div>
+
 <div class="card">
-<p>HOJE VOCÊ JÁ FEZ</p>
+<p>HOJE VOCÊ JÁ FEZ DE VENDA</p>
 <div class="big" id="total">R$ 0,00</div>
 <p>Vendas hoje: <b id="qtd">0</b></p>
 </div>
@@ -46,54 +81,99 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <div id="frase" class="frase">☀️ Bom dia, guerreiro do sol! Bora fazer a primeira venda e ouvir o PLIN!</div>
 
 <div style="max-width:420px;margin:0 auto">
-<input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate, Biquíni">
+<p style="text-align:left;font-weight:900;margin-top:10px">🟢 1 - ENTROU DINHEIRO</p>
+<p style="text-align:left;font-size:13px;opacity:.8">Venda ou outro dinheiro que entrou no seu bolso</p>
+<input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate">
 <input type="number" id="valor" placeholder="Valor ex: 10">
-<button class="btn" onclick="vendeu()">💰 PLIN! CAIU DINDIM!</button>
+<button class="btn btn-verde" onclick="vendeu()">💰 PLIN! ENTROU DINDIM!</button>
+
+<p style="text-align:left;font-weight:900;margin-top:20px">🟠 2 - SAIU MATERIAL DO DIA</p>
+<p style="text-align:left;font-size:13px;opacity:.8">Gelo, sacola, mercadoria pra revender</p>
+<input type="text" id="matDesc" placeholder="O que gastou? Ex: Gelo, Sacola">
+<input type="number" id="matValor" placeholder="Valor ex: 15">
+<button class="btn btn-laranja" onclick="saiuMaterial()">🧊 SAIU MATERIAL</button>
+
+<p style="text-align:left;font-weight:900;margin-top:20px">🟣 3 - SAIU PESSOAL / RECORRENTE</p>
+<p style="text-align:left;font-size:13px;opacity:.8">Lanche, ônibus ou conta que volta todo mês</p>
+<input type="text" id="pesDesc" placeholder="O que gastou? Ex: Lanche, Aluguel">
+<input type="number" id="pesValor" placeholder="Valor ex: 20">
+<select id="pesTipo"><option value="Pessoal - só hoje">👤 Pessoal - só hoje</option><option value="Recorrente - todo mês">🔁 Recorrente - todo mês</option></select>
+<button class="btn btn-roxo" onclick="saiuPessoal()">👤 SAIU PESSOAL / RECORRENTE</button>
+
 <button class="btn2" onclick="zerar()">🔄 Zerar o dia</button>
 </div>
 
-<div class="hist" id="historico"><b>📋 VENDAS DE HOJE</b><div><span>Nenhuma venda ainda</span></div></div>
+<div class="hist" id="historico"><b>📋 TUDO DE HOJE</b><div><span>Nenhum movimento ainda</span></div></div>
 
 <script>
 let total=0, qtd=0;
+let entrou=0, saiuMat=0, saiuPes=0;
 let vendas=[];
-function falar(txt){
-  try{ let u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=1.1; speechSynthesis.speak(u);}catch(e){}
+function fmt(v){ return 'R$ '+v.toFixed(2).replace('.',','); }
+function falar(txt){ try{ let u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=1.1; speechSynthesis.speak(u);}catch(e){} }
+function atualizar(){
+  document.getElementById('tEntrou').innerText=fmt(entrou);
+  let saiu=saiuMat+saiuPes;
+  document.getElementById('tSaiu').innerText=fmt(saiu);
+  document.getElementById('tSobrou').innerText=fmt(entrou-saiu);
+  document.getElementById('tMat').innerText=fmt(saiuMat);
+  document.getElementById('tPes').innerText=fmt(saiuPes);
+  document.getElementById('total').innerText=fmt(total);
+  document.getElementById('qtd').innerText=qtd;
+  let meta=parseFloat(document.getElementById('metaInput').value)||200;
+  document.getElementById('metaTxt').innerText='Meta: '+fmt(meta);
+  let falta=meta-total;
+  let pct=Math.min(100,(total/meta)*100);
+  document.getElementById('barra').style.width=pct+'%';
+  document.getElementById('falta').innerText = falta<=0 ? '🔥 META BATIDA! Você é monstro do sol!' : 'Falta '+fmt(falta)+' pra bater a meta!';
+  let html='<b>📋 TUDO DE HOJE</b>';
+  if(vendas.length==0) html+='<div><span>Nenhum movimento ainda</span></div>';
+  vendas.forEach(x=>{
+    let tag = x.tipo=='E' ? '<span class="tag tag-e">ENTROU</span>' : x.tipo=='M' ? '<span class="tag tag-m">MATERIAL</span>' : '<span class="tag tag-p">PESSOAL</span>';
+    let sinal = x.tipo=='E' ? '+' : '-';
+    let cor = x.tipo=='E' ? '#00ff88' : '#ff4444';
+    html+='<div><span>'+x.hora+' - '+tag+'<br>'+x.p+'</span><b style="color:'+cor+'">'+sinal+fmt(x.v)+'</b></div>';
+  });
+  document.getElementById('historico').innerHTML=html;
 }
 function vendeu(){
   let p=document.getElementById('produto').value || 'Venda';
   let v=parseFloat(document.getElementById('valor').value);
   if(!v){ alert('Coloca o valor, amigo!'); return; }
-  total+=v; qtd++;
-  vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});
-  document.getElementById('total').innerText='R$ '+total.toFixed(2).replace('.',',');
-  document.getElementById('qtd').innerText=qtd;
-  let meta=parseFloat(document.getElementById('metaInput').value)||200;
-  document.getElementById('metaTxt').innerText='Meta: R$ '+meta.toFixed(2).replace('.',',');
-  let falta=meta-total;
-  let pct=Math.min(100, (total/meta)*100);
-  document.getElementById('barra').style.width=pct+'%';
-  document.getElementById('falta').innerText = falta<=0 ? '🔥 META BATIDA! Você é monstro do sol!' : 'Falta R$ '+falta.toFixed(2).replace('.',',')+' pra bater a meta!';
-  let frases=[];
-  if(qtd==1) frases=['🎉 PLIN! CAIU DINDIM! Primeira venda do dia! O sol já tá pagando!','🔥 Começou! Primeira venda feita, agora o dia destrava!'];
-  else if(total>=meta) frases=['🏆 META BATIDA! Você é brabo! Agora é lucro puro!','💰 META BATIDA! O sol trabalhou pra você hoje!'];
-  else if(pct>=50) frases=['💪 Mais uma! Você já fez metade da meta, não para agora!','🔥 Metade da meta! Continua que hoje o dindim vem!'];
-  else frases=['💰 PLIN! CAIU DINDIM! Mais uma venda!','👏 Boa! Mais uma! Cada PLIN é um passo pra meta!','☀️ Tá vendendo no sol e o dindim caindo! Bora!'];
-  let f=frases[Math.floor(Math.random()*frases.length)];
-  document.getElementById('frase').innerText=f;
-  falar('Plin! Caiu dindim! '+f);
+  total+=v; qtd++; entrou+=v;
+  vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E'});
+  document.getElementById('frase').innerText='🎉 PLIN! CAIU DINDIM! + '+fmt(v);
+  falar('Plin! Caiu dindim! Entrou '+v+' reais');
   try{ let a=new Audio('https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg'); a.play(); }catch(e){}
-  let html='<b>📋 VENDAS DE HOJE</b>';
-  vendas.forEach(x=>{ html+='<div><span>'+x.hora+' - '+x.p+'</span><b>R$ '+x.v.toFixed(2).replace('.',',')+'</b></div>'; });
-  document.getElementById('historico').innerHTML=html;
-  document.getElementById('valor').value='';
-  document.getElementById('produto').value='';
+  document.getElementById('valor').value=''; document.getElementById('produto').value='';
+  atualizar();
 }
-function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;vendas=[]; document.getElementById('total').innerText='R$ 0,00'; document.getElementById('qtd').innerText='0'; document.getElementById('historico').innerHTML='<b>📋 VENDAS DE HOJE</b><div><span>Nenhuma venda ainda</span></div>'; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; } }
-document.getElementById('metaInput').addEventListener('input',()=>{
-  let meta=parseFloat(document.getElementById('metaInput').value)||200;
-  document.getElementById('metaTxt').innerText='Meta: R$ '+meta.toFixed(2).replace('.',',');
-});
+function saiuMaterial(){
+  let p=document.getElementById('matDesc').value || 'Material';
+  let v=parseFloat(document.getElementById('matValor').value);
+  if(!v){ alert('Coloca o valor do material!'); return; }
+  saiuMat+=v;
+  vendas.unshift({p:'🧊 '+p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'M'});
+  document.getElementById('frase').innerText='🧊 Saiu material: '+fmt(v)+' - '+p;
+  falar('Saiu material '+v+' reais');
+  document.getElementById('matValor').value=''; document.getElementById('matDesc').value='';
+  atualizar();
+}
+function saiuPessoal(){
+  let p=document.getElementById('pesDesc').value || 'Pessoal';
+  let v=parseFloat(document.getElementById('pesValor').value);
+  let tipo=document.getElementById('pesTipo').value;
+  if(!v){ alert('Coloca o valor!'); return; }
+  saiuPes+=v;
+  vendas.unshift({p:'👤 '+p+' ('+tipo+')',v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'P'});
+  document.getElementById('frase').innerText='👤 Saiu pessoal: '+fmt(v)+' - '+p;
+  falar('Saiu pessoal '+v+' reais');
+  document.getElementById('pesValor').value=''; document.getElementById('pesDesc').value='';
+  atualizar();
+}
+function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;entrou=0;saiuMat=0;saiuPes=0;vendas=[]; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; atualizar(); } }
+document.getElementById('metaInput').addEventListener('input',()=>{ atualizar(); });
+atualizar();
 </script>
 </body>
 </html>
