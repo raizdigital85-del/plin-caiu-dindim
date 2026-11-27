@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLIN CAIU DINDIM 💰</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;text-align:center;padding:20px 15px 50px}
+.header{background:linear-gradient(135deg,#FFD700,#FFA500,#00ff88);padding:25px 15px;border-radius:18px;color:#000}
+.header h1{font-size:32px}
+.header p{font-weight:bold;margin-top:5px}
+.card{background:#1a1a1a;padding:18px;border-radius:14px;max-width:420px;margin:15px auto;border-left:5px solid #FFD700}
+.big{font-size:42px;font-weight:900;color:#00ff88}
+.meta{font-size:22px;font-weight:900;color:#FFD700}
+input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18px;margin:8px 0}
+.btn{background:#00ff88;color:#000;padding:20px;font-size:22px;font-weight:900;border:none;border-radius:14px;width:100%;max-width:420px;cursor:pointer;box-shadow:0 5px 0 #00aa55}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn2{background:#FFD700;color:#000;padding:14px;font-size:16px;font-weight:900;border:none;border-radius:10px;width:100%;max-width:420px;cursor:pointer;margin-top:10px}
+.frase{background:#0d2a16;border:2px solid #00ff88;padding:18px;border-radius:14px;max-width:420px;margin:15px auto;font-size:19px;font-weight:bold;min-height:70px}
+.hist{text-align:left;max-width:420px;margin:15px auto;background:#111;padding:15px;border-radius:12px}
+.hist div{padding:8px 0;border-bottom:1px solid #222;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>💰 PLIN CAIU DINDIM</h1>
+<p>Organização do vendedor de Copacabana ☀️🏖️</p>
+<p>Você vende no sol, o app conta seu dindim!</p>
+</div>
+
+<div class="card">
+<p>HOJE VOCÊ JÁ FEZ</p>
+<div class="big" id="total">R$ 0,00</div>
+<p>Vendas hoje: <b id="qtd">0</b></p>
+</div>
+
+<div class="card">
+<p>SUA META DE HOJE</p>
+<input type="number" id="metaInput" value="200" placeholder="Meta do dia ex: 200">
+<div class="meta" id="metaTxt">Meta: R$ 200,00</div>
+<div id="falta">Falta R$ 200,00 pra bater a meta!</div>
+<div style="background:#333;height:18px;border-radius:10px;margin-top:10px;overflow:hidden"><div id="barra" style="background:#00ff88;height:100%;width:0%"></div></div>
+</div>
+
+<div id="frase" class="frase">☀️ Bom dia, guerreiro do sol! Bora fazer a primeira venda e ouvir o PLIN!</div>
+
+<div style="max-width:420px;margin:0 auto">
+<input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate, Biquíni">
+<input type="number" id="valor" placeholder="Valor ex: 10">
+<button class="btn" onclick="vendeu()">💰 PLIN! CAIU DINDIM!</button>
+<button class="btn2" onclick="zerar()">🔄 Zerar o dia</button>
+</div>
+
+<div class="hist" id="historico"><b>📋 VENDAS DE HOJE</b><div><span>Nenhuma venda ainda</span></div></div>
+
+<script>
+let total=0, qtd=0;
+let vendas=[];
+function falar(txt){
+  try{ let u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=1.1; speechSynthesis.speak(u);}catch(e){}
+}
+function vendeu(){
+  let p=document.getElementById('produto').value || 'Venda';
+  let v=parseFloat(document.getElementById('valor').value);
+  if(!v){ alert('Coloca o valor, amigo!'); return; }
+  total+=v; qtd++;
+  vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});
+  document.getElementById('total').innerText='R$ '+total.toFixed(2).replace('.',',');
+  document.getElementById('qtd').innerText=qtd;
+  let meta=parseFloat(document.getElementById('metaInput').value)||200;
+  document.getElementById('metaTxt').innerText='Meta: R$ '+meta.toFixed(2).replace('.',',');
+  let falta=meta-total;
+  let pct=Math.min(100, (total/meta)*100);
+  document.getElementById('barra').style.width=pct+'%';
+  document.getElementById('falta').innerText = falta<=0 ? '🔥 META BATIDA! Você é monstro do sol!' : 'Falta R$ '+falta.toFixed(2).replace('.',',')+' pra bater a meta!';
+  let frases=[];
+  if(qtd==1) frases=['🎉 PLIN! CAIU DINDIM! Primeira venda do dia! O sol já tá pagando!','🔥 Começou! Primeira venda feita, agora o dia destrava!'];
+  else if(total>=meta) frases=['🏆 META BATIDA! Você é brabo! Agora é lucro puro!','💰 META BATIDA! O sol trabalhou pra você hoje!'];
+  else if(pct>=50) frases=['💪 Mais uma! Você já fez metade da meta, não para agora!','🔥 Metade da meta! Continua que hoje o dindim vem!'];
+  else frases=['💰 PLIN! CAIU DINDIM! Mais uma venda!','👏 Boa! Mais uma! Cada PLIN é um passo pra meta!','☀️ Tá vendendo no sol e o dindim caindo! Bora!'];
+  let f=frases[Math.floor(Math.random()*frases.length)];
+  document.getElementById('frase').innerText=f;
+  falar('Plin! Caiu dindim! '+f);
+  try{ let a=new Audio('https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg'); a.play(); }catch(e){}
+  let html='<b>📋 VENDAS DE HOJE</b>';
+  vendas.forEach(x=>{ html+='<div><span>'+x.hora+' - '+x.p+'</span><b>R$ '+x.v.toFixed(2).replace('.',',')+'</b></div>'; });
+  document.getElementById('historico').innerHTML=html;
+  document.getElementById('valor').value='';
+  document.getElementById('produto').value='';
+}
+function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;vendas=[]; document.getElementById('total').innerText='R$ 0,00'; document.getElementById('qtd').innerText='0'; document.getElementById('historico').innerHTML='<b>📋 VENDAS DE HOJE</b><div><span>Nenhuma venda ainda</span></div>'; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; } }
+document.getElementById('metaInput').addEventListener('input',()=>{
+  let meta=parseFloat(document.getElementById('metaInput').value)||200;
+  document.getElementById('metaTxt').innerText='Meta: R$ '+meta.toFixed(2).replace('.',',');
+});
+</script>
+</body>
+</html>
