@@ -9,9 +9,11 @@
 body{background:#0a0a0a;color:#fff;text-align:center;padding:20px 15px 50px}
 .header{background:linear-gradient(135deg,#FFD700,#FFA500,#00ff88);padding:25px 15px;border-radius:18px;color:#000}
 .header h1{font-size:32px}
-.header p{font-weight:bold;margin-top:5px}
-/* FRASE NOVA - DOBRO DO TAMANHO E NEGRITO */
 .header .frase-nova{font-size:22px;font-weight:900;line-height:1.4;margin-top:10px}
+.abas{display:flex;gap:10px;max-width:420px;margin:15px auto}
+.abas button{flex:1;padding:14px;font-size:15px;font-weight:900;border:none;border-radius:12px;cursor:pointer}
+.aba-ativa{background:#FFD700;color:#000}
+.aba-inativa{background:#1a1a1a;color:#fff;border:2px solid #333}
 .top3{display:flex;gap:10px;max-width:420px;margin:15px auto}
 .top3 div{flex:1;padding:15px 5px;border-radius:14px}
 .verde{background:#0d2a16;border:2px solid #00ff88}
@@ -40,11 +42,13 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 .legenda span{padding:6px 10px;border-radius:20px}
 .detalhe{max-width:420px;margin:0 auto;display:flex;gap:10px;font-size:13px}
 .detalhe div{flex:1;background:#1a1a1a;padding:10px;border-radius:10px}
-/* BLOCÃO META + MENSAGEM - COLORIDO, GRADIENTE, NEGRITO */
 .blocao-meta{background:linear-gradient(135deg,#00C853 0%,#FFD700 50%,#FF6D00 100%);border-radius:20px;padding:4px;margin:0}
 .blocao-meta-interno{background:#1a1a1a;border-radius:16px;padding:18px}
 .mensagem-dia{background:rgba(255,255,255,0.95);color:#1a1a1a;border-radius:12px;padding:14px;margin-top:14px;font-size:19px;font-weight:800;line-height:1.4}
-.nome-input{margin-top:10px !important}
+.saldo-geral{background:linear-gradient(135deg,#00ff88,#00aa55);color:#000;padding:20px;border-radius:14px;max-width:420px;margin:15px auto}
+.saldo-trabalho{background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;padding:20px;border-radius:14px;max-width:420px;margin:15px auto}
+.saldo-recorrente{background:#1a1a1a;border:2px solid #c44dff;padding:18px;border-radius:14px;max-width:420px;margin:15px auto}
+.saldo-big{font-size:36px;font-weight:900}
 </style>
 </head>
 <body>
@@ -52,35 +56,34 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <h1>💰 PLIN CAIU DINDIM</h1>
 <p class="frase-nova">Seu organizador de finanças do trabalho e pessoal, com recursos que te incentivam todos os dias. Junte dinheiro, bata suas metas e conquiste seus sonhos.</p>
 </div>
-
+<div class="abas">
+<button id="btnAbaDia" class="aba-ativa" onclick="mostrarAba('dia')">📅 DIA / VENDAS</button>
+<button id="btnAbaRec" class="aba-inativa" onclick="mostrarAba('rec')">🔁 RECORRENTE MENSAL</button>
+</div>
+<div id="abaDia">
 <div class="top3">
 <div class="verde"><small>🟢 ENTROU</small><b id="tEntrou">R$ 0,00</b></div>
 <div class="vermelho"><small>🔴 SAIU</small><b id="tSaiu">R$ 0,00</b></div>
 <div class="azul"><small>🔵 SOBROU</small><b id="tSobrou">R$ 0,00</b></div>
 </div>
-
 <div class="detalhe">
 <div>🧊 Material<br><b id="tMat">R$ 0,00</b></div>
 <div>👤 Pessoal / Recorr.<br><b id="tPes">R$ 0,00</b></div>
 </div>
-
 <div class="legenda">
 <span style="background:#00aa55">🟢 ENTROU = Dinheiro que chegou</span>
 <span style="background:#ff8800;color:#000">🟠 MATERIAL = Gelo, sacola, mercadoria</span>
 <span style="background:#c44dff">🟣 PESSOAL = Lanche, ônibus, conta do mês</span>
 </div>
-
 <div class="card">
 <p>HOJE VOCÊ JÁ FEZ DE VENDA</p>
 <div class="big" id="total">R$ 0,00</div>
 <p>Vendas hoje: <b id="qtd">0</b></p>
 </div>
-
-<!-- BLOCÃO META DO DIA + MENSAGEM DO DIA - MESMO BLOCO -->
 <div class="card">
 <div class="blocao-meta"><div class="blocao-meta-interno">
 <p>🎯 SUA META DE HOJE</p>
-<input type="text" id="nomeInput" class="nome-input" value="João" placeholder="Seu nome ex: João">
+<input type="text" id="nomeInput" value="João" placeholder="Seu nome ex: João">
 <input type="number" id="metaInput" value="200" placeholder="Meta do dia ex: 200">
 <div class="meta" id="metaTxt">Meta: R$ 200,00</div>
 <div id="falta">Falta R$ 200,00 pra bater a meta!</div>
@@ -88,62 +91,83 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <div class="mensagem-dia">💬 <span id="mensagemDia">Bora, João! Hoje é o dia de você arrebentar!</span></div>
 </div></div>
 </div>
-
 <div id="frase" class="frase">☀️ Bom dia, guerreiro do sol! Bora fazer a primeira venda e ouvir o PLIN!</div>
-
 <div style="max-width:420px;margin:0 auto">
 <p style="text-align:left;font-weight:900;margin-top:10px">🟢 1 - ENTROU DINHEIRO</p>
-<p style="text-align:left;font-size:13px;opacity:.8">Venda ou outro dinheiro que entrou no seu bolso</p>
 <input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate">
 <input type="number" id="valor" placeholder="Valor ex: 10">
 <button class="btn btn-verde" onclick="vendeu()">💰 PLIN! ENTROU DINDIM!</button>
-
 <p style="text-align:left;font-weight:900;margin-top:20px">🟠 2 - SAIU MATERIAL DO DIA</p>
-<p style="text-align:left;font-size:13px;opacity:.8">Gelo, sacola, mercadoria pra revender</p>
 <input type="text" id="matDesc" placeholder="O que gastou? Ex: Gelo, Sacola">
 <input type="number" id="matValor" placeholder="Valor ex: 15">
 <button class="btn btn-laranja" onclick="saiuMaterial()">🧊 SAIU MATERIAL</button>
-
 <p style="text-align:left;font-weight:900;margin-top:20px">🟣 3 - SAIU PESSOAL / RECORRENTE</p>
-<p style="text-align:left;font-size:13px;opacity:.8">Lanche, ônibus ou conta que volta todo mês</p>
 <input type="text" id="pesDesc" placeholder="O que gastou? Ex: Lanche, Aluguel">
 <input type="number" id="pesValor" placeholder="Valor ex: 20">
 <select id="pesTipo"><option value="Pessoal - só hoje">👤 Pessoal - só hoje</option><option value="Recorrente - todo mês">🔁 Recorrente - todo mês</option></select>
 <button class="btn btn-roxo" onclick="saiuPessoal()">👤 SAIU PESSOAL / RECORRENTE</button>
-
 <button class="btn2" onclick="zerar()">🔄 Zerar o dia</button>
 </div>
-
 <div class="hist" id="historico"><b>📋 TUDO DE HOJE</b><div><span>Nenhum movimento ainda</span></div></div>
-
+</div>
+<div id="abaRec" style="display:none">
+<div style="max-width:420px;margin:0 auto;text-align:center">
+<div style="font-size:20px;font-weight:900;color:#c44dff">🔁 SALDO PESSOAL RECORRENTE MENSAL</div>
+<div style="font-size:13px;opacity:.8;margin-top:5px">Só o que você cadastrou como recorrente - só muda de mês em mês</div>
+<div id="mesAtual" style="font-size:14px;font-weight:900;margin-top:5px;color:#FFD700"></div>
+</div>
+<div class="saldo-geral">
+<div style="font-weight:900;font-size:16px">💰 SALDO GERAL DO MÊS - TUDO JUNTO</div>
+<div style="font-size:13px;margin-top:5px">Entrou no mês - Material - Pessoal hoje - Recorrente mensal</div>
+<div class="saldo-big" id="saldoGeral">R$ 0,00</div>
+<div id="detalheGeral" style="font-size:13px;font-weight:bold"></div>
+</div>
+<div class="saldo-trabalho">
+<div style="font-weight:900;font-size:16px">☀️ SALDO SÓ DO TRABALHO - SEM RECORRENTE</div>
+<div style="font-size:13px;margin-top:5px">Entrou no mês - Material - Pessoal hoje (SEM conta do mês)</div>
+<div class="saldo-big" id="saldoTrabalho">R$ 0,00</div>
+<div id="detalheTrabalho" style="font-size:13px;font-weight:bold"></div>
+</div>
+<div class="saldo-recorrente">
+<div style="font-weight:900;font-size:16px;color:#c44dff">🔁 TOTAL RECORRENTE MENSAL</div>
+<div style="font-size:13px;opacity:.8">Só investimento grande pessoal - conta do mês</div>
+<div class="saldo-big" id="totalRecorrente" style="color:#c44dff">R$ 0,00</div>
+</div>
+<div class="hist" id="historicoRec"><b>📋 SÓ AS CONTAS RECORRENTES</b><div><span>Nenhuma conta recorrente ainda</span></div></div>
+<div style="max-width:420px;margin:15px auto"><button class="btn btn-roxo" onclick="mostrarAba('dia')">⬅ VOLTAR PRA VENDAS</button></div>
+</div>
 <script>
 let total=0, qtd=0;
-let entrou=0, saiuMat=0, saiuPes=0;
+let entrou=0, saiuMat=0, saiuPesHoje=0, saiuRecorrente=0;
 let vendas=[];
+let listaRecorrente=[];
 function fmt(v){ return 'R$ '+v.toFixed(2).replace('.',','); }
 function falar(txt){ try{ let u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=1.1; speechSynthesis.speak(u);}catch(e){} }
-// MENSAGENS DO DIA - VARIAM TODO DIA, SEMPRE COM O NOME
-const mensagensDia = [
-  "Bora, {nome}! Hoje é o dia de você arrebentar!",
-  "{nome}, hoje você vai mais longe! Foco na meta que o sonho vem!",
-  "E aí, {nome}! Hoje é dia de vitória, bora bater essa meta!",
-  "{nome}, lembra do seu sonho? É hoje que você chega mais perto dele!",
-  "Vai com tudo, {nome}! Cada venda de hoje é um passo pro seu sonho!",
-  "{nome}, você é capaz! Bora fazer hoje ser o seu melhor dia!",
-  "Acorda, {nome}! O sonho não espera, bora pra cima!"
-];
+function mostrarAba(qual){
+  document.getElementById('abaDia').style.display = qual=='dia' ? 'block' : 'none';
+  document.getElementById('abaRec').style.display = qual=='rec' ? 'block' : 'none';
+  document.getElementById('btnAbaDia').className = qual=='dia' ? 'aba-ativa' : 'aba-inativa';
+  document.getElementById('btnAbaRec').className = qual=='rec' ? 'aba-ativa' : 'aba-inativa';
+  atualizar();
+}
+const mensagensDia = ["Bora, {nome}! Hoje é o dia de você arrebentar!","{nome}, hoje você vai mais longe! Foco na meta que o sonho vem!","E aí, {nome}! Hoje é dia de vitória, bora bater essa meta!","{nome}, lembra do seu sonho? É hoje que você chega mais perto dele!","Vai com tudo, {nome}! Cada venda de hoje é um passo pro seu sonho!","{nome}, você é capaz! Bora fazer hoje ser o seu melhor dia!","Acorda, {nome}! O sonho não espera, bora pra cima!"];
 function atualizarMensagemDia(){
   let nome = (document.getElementById('nomeInput').value || 'João').trim() || 'João';
   let dia = new Date().getDate() % mensagensDia.length;
   document.getElementById('mensagemDia').innerText = mensagensDia[dia].replaceAll('{nome}', nome);
 }
+function atualizarMes(){
+  let meses = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  let agora = new Date();
+  document.getElementById('mesAtual').innerText = "📅 Mês de " + meses[agora.getMonth()] + " - cálculo automático";
+}
 function atualizar(){
+  let saiuTotal = saiuMat + saiuPesHoje + saiuRecorrente;
   document.getElementById('tEntrou').innerText=fmt(entrou);
-  let saiu=saiuMat+saiuPes;
-  document.getElementById('tSaiu').innerText=fmt(saiu);
-  document.getElementById('tSobrou').innerText=fmt(entrou-saiu);
+  document.getElementById('tSaiu').innerText=fmt(saiuTotal);
+  document.getElementById('tSobrou').innerText=fmt(entrou-saiuTotal);
   document.getElementById('tMat').innerText=fmt(saiuMat);
-  document.getElementById('tPes').innerText=fmt(saiuPes);
+  document.getElementById('tPes').innerText=fmt(saiuPesHoje+saiuRecorrente);
   document.getElementById('total').innerText=fmt(total);
   document.getElementById('qtd').innerText=qtd;
   let meta=parseFloat(document.getElementById('metaInput').value)||200;
@@ -161,7 +185,18 @@ function atualizar(){
     html+='<div><span>'+x.hora+' - '+tag+'<br>'+x.p+'</span><b style="color:'+cor+'">'+sinal+fmt(x.v)+'</b></div>';
   });
   document.getElementById('historico').innerHTML=html;
-  atualizarMensagemDia();
+  let saldoGeral = entrou - saiuMat - saiuPesHoje - saiuRecorrente;
+  let saldoTrabalho = entrou - saiuMat - saiuPesHoje;
+  document.getElementById('saldoGeral').innerText = fmt(saldoGeral);
+  document.getElementById('detalheGeral').innerText = fmt(entrou)+' - '+fmt(saiuMat)+' - '+fmt(saiuPesHoje)+' - '+fmt(saiuRecorrente);
+  document.getElementById('saldoTrabalho').innerText = fmt(saldoTrabalho);
+  document.getElementById('detalheTrabalho').innerText = fmt(entrou)+' - '+fmt(saiuMat)+' - '+fmt(saiuPesHoje);
+  document.getElementById('totalRecorrente').innerText = fmt(saiuRecorrente);
+  let htmlRec='<b>📋 SÓ AS CONTAS RECORRENTES</b>';
+  if(listaRecorrente.length==0) htmlRec+='<div><span>Nenhuma conta recorrente ainda</span></div>';
+  listaRecorrente.forEach(x=>{ htmlRec+='<div><span>'+x.hora+' - 🔁 '+x.p+'</span><b style="color:#ff4444">-'+fmt(x.v)+'</b></div>'; });
+  document.getElementById('historicoRec').innerHTML=htmlRec;
+  atualizarMensagemDia(); atualizarMes();
 }
 function vendeu(){
   let p=document.getElementById('produto').value || 'Venda';
@@ -171,7 +206,6 @@ function vendeu(){
   vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E'});
   document.getElementById('frase').innerText='🎉 PLIN! CAIU DINDIM! + '+fmt(v);
   falar('Plin! Caiu dindim! Entrou '+v+' reais');
-  try{ let a=new Audio('https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg'); a.play(); }catch(e){}
   document.getElementById('valor').value=''; document.getElementById('produto').value='';
   atualizar();
 }
@@ -191,14 +225,19 @@ function saiuPessoal(){
   let v=parseFloat(document.getElementById('pesValor').value);
   let tipo=document.getElementById('pesTipo').value;
   if(!v){ alert('Coloca o valor!'); return; }
-  saiuPes+=v;
+  let ehRecorrente = tipo.includes('Recorrente');
+  if(ehRecorrente){
+    saiuRecorrente+=v;
+    listaRecorrente.unshift({p:p+' ('+tipo+')',v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});
+  } else { saiuPesHoje+=v; }
   vendas.unshift({p:'👤 '+p+' ('+tipo+')',v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'P'});
   document.getElementById('frase').innerText='👤 Saiu pessoal: '+fmt(v)+' - '+p;
   falar('Saiu pessoal '+v+' reais');
   document.getElementById('pesValor').value=''; document.getElementById('pesDesc').value='';
   atualizar();
+  if(ehRecorrente){ mostrarAba('rec'); }
 }
-function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;entrou=0;saiuMat=0;saiuPes=0;vendas=[]; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; atualizar(); } }
+function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;entrou=0;saiuMat=0;saiuPesHoje=0;saiuRecorrente=0;vendas=[];listaRecorrente=[]; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; atualizar(); } }
 document.getElementById('metaInput').addEventListener('input',()=>{ atualizar(); });
 document.getElementById('nomeInput').addEventListener('input',()=>{ atualizarMensagemDia(); });
 atualizar();
