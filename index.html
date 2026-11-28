@@ -115,11 +115,11 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <input type="number" id="valor" placeholder="Valor ex: 10">
 <button class="btn btn-verde" onclick="vendeu()">💰 PLIN! ENTROU DINDIM!</button>
 
-<p style="text-align:left;font-weight:900;margin-top:20px">🟠 2 - SAIU MATERIAL DO DIA</p>
+<p style="text-align:left;font-weight:900;margin-top:20px">🟠 2 - SAIU GASTOS DO DIA</p>
 <p style="text-align:left;font-size:13px;opacity:.8">Gelo, sacola, mercadoria pra revender</p>
 <input type="text" id="matDesc" placeholder="O que gastou? Ex: Gelo, Sacola">
 <input type="number" id="matValor" placeholder="Valor ex: 15">
-<button class="btn btn-laranja" onclick="saiuMaterial()">🧊 SAIU MATERIAL</button>
+<button class="btn btn-laranja" onclick="saiuMaterial()">🧊 INVESTI / MATERIAL</button>
 
 <p style="text-align:left;font-weight:900;margin-top:20px">🟣 3 - SAIU PESSOAL / RECORRENTE</p>
 <p style="text-align:left;font-size:13px;opacity:.8">Lanche, ônibus ou conta que volta todo mês</p>
@@ -177,9 +177,7 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <p>🔥 METAS ATIVAS</p>
 <div id="listaMetas"></div>
 </div>
-
-<div class="card">
-<p>🏆 METAS CONQUISTADAS - NUNCA APAGA!</p>
+<p>🏆 METAS CONQUISTADAS NESTE MÊS</p>
 <div id="listaConq"></div>
 </div>
 
@@ -379,16 +377,17 @@ function renderMetas(){
   let mesA = mesAtualStr();
   let ativas = metasDados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='ativa');
   let conq = metasDados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='conquistada');
+    let conqMes = conq.filter(o=>o.m.mesConq===mesA);
   document.getElementById('listaMetas').innerHTML = ativas.map(o=>{
     let m=o.m; let vp=getVP(m); let perc=Math.round((m.pago/m.v)*100);
     let acum = m.mesOrigem !== mesA;
     let txt = acum ? '<div class="meta-aviso">⚠️ NÃO BATEU EM '+m.mesOrigem.toUpperCase()+' - PULOU AUTOMATICAMENTE PARA '+mesA.toUpperCase()+'!</div>' : '<div style="font-size:13px;opacity:.8">Criada em '+m.mesOrigem+' - '+m.criada+'</div>';
     return '<div class="meta-item"><b>🎯 '+m.n+' - Total: '+fmt(m.v)+'</b><br><span style="font-size:13px">Comprei parcelado: '+m.parc+'x de '+fmt(vp)+'</span>'+txt+'<div style="font-size:13px;margin-top:8px">Parcelas: '+m.pagas+' de '+m.parc+' | Já pagou '+fmt(m.pago)+' | Falta '+fmt(m.v-m.pago)+'</div><div class="meta-barra"><div style="width:'+perc+'%"></div></div><div style="font-size:13px">'+perc+'% do sonho</div><button class="btn btn-laranja" style="padding:15px;font-size:16px" onclick="pagarParcela('+o.idx+')">💸 PAGUEI 1 PARCELA - '+fmt(vp)+'</button><button class="btn btn-verde" style="padding:15px;font-size:16px" onclick="conquistar('+o.idx+')">🏆 BATEU A META, CONQUISTEI!</button></div>';
   }).join('') || '<div style="font-size:13px;opacity:.8">Nenhuma meta ativa. Cadastra seu sonho aí em cima!</div>';
-  document.getElementById('listaConq').innerHTML = conq.map(o=>{
+  document.getElementById('listaConq').innerHTML = conqMes.map(o=>{
     let m=o.m;
     return '<div class="meta-item" style="border:2px solid #FFD700">🏆 '+m.n+' - '+fmt(m.v)+'<br><span class="meta-ok">✅ CONQUISTOU EM '+m.dataConq+' - NUNCA APAGA!</span><br><span style="font-size:13px;opacity:.8">Era meta de '+m.mesOrigem+'</span></div>';
-  }).join('') || '<div style="font-size:13px;opacity:.8">Nenhuma conquistada ainda.</div>';
+    }).join('') || '<div style="font-size:13px;opacity:.8">Nenhuma conquistada neste mês ainda. Bora bater uma!</div>';
   if(conq.length===0){
     document.getElementById('calendario').innerHTML='<div style="font-size:13px;opacity:.8">Nenhuma conquista no calendário ainda.</div>';
   } else {
