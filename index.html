@@ -62,9 +62,10 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <p class="frase-nova">Seu organizador de finanças do trabalho e pessoal, com recursos que te incentivam todos os dias. Junte dinheiro, bata suas metas e conquiste seus sonhos.</p>
 </div>
 
-<!-- ABAS - SO ISSO QUE FOI ACRESCENTADO NO TOPO -->
+<!-- ABAS - AGORA COM 3 ABAS, RECORR. VOLTOU -->
 <div class="abas">
 <button id="btnAbaDia" class="ativo" onclick="mostrarAba('dia')">📅 DIA</button>
+<button id="btnAbaRec" class="inativo" onclick="mostrarAba('rec')">🔁 RECORR.</button>
 <button id="btnAbaMetas" class="inativo" onclick="mostrarAba('metas')">🎯 METAS</button>
 </div>
 
@@ -133,15 +134,40 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <div class="hist" id="historico"><b>📋 TUDO DE HOJE</b><div><span>Nenhum movimento ainda</span></div></div>
 </div>
 
-<!-- ABA METAS NOVA - MESMO STYLE, MESMA FONTE, MESMAS CORES -->
+<!-- ABA 2 - RECORRENCIA MENSAL - VOLTOU! -->
+<div id="abaRec" style="display:none">
+<div class="card">
+<div class="blocao-meta"><div class="blocao-meta-interno">
+<p>🔁 RECORRÊNCIA MENSAL - CONTA QUE VOLTA TODO MÊS</p>
+<p style="font-size:13px;opacity:.8;margin-top:6px">Cadastra uma vez e ela volta sozinha todo mês. Nunca apaga!</p>
+<input type="text" id="rNome" placeholder="Ex: Aluguel, Creche, Colégio, Parcela da Moto">
+<input type="number" id="rValor" placeholder="Valor todo mês - Ex: 800">
+<input type="number" id="rDia" placeholder="Vence todo dia quanto? Ex: 10">
+<button class="btn btn-roxo" onclick="addRec()">➕ CADASTRAR CONTA MENSAL</button>
+<div id="avisoRec" style="margin-top:10px;font-weight:900;color:#FFD700"></div>
+</div></div>
+</div>
+<div class="card">
+<p>📋 CONTAS DESTE MÊS - <span id="mesRecTxt"></span></p>
+<div id="listaRec"></div>
+<div id="totalRec" style="font-weight:900;color:#FFD700;margin-top:10px"></div>
+</div>
+<div class="card">
+<p>📅 HISTÓRICO - GUARDADO PRA SEMPRE</p>
+<div id="histRec"></div>
+</div>
+</div>
+
+<!-- ABA METAS - CORRIGIDA: AGORA É QTD VEZES + VALOR DA PARCELA -->
 <div id="abaMetas" style="display:none">
 <div class="card">
 <div class="blocao-meta"><div class="blocao-meta-interno">
 <p>🎯 META PESSOAL MENSAL - É SÓ UM SONHO ATÉ PAGAR!</p>
 <p style="font-size:13px;opacity:.8;margin-top:6px">Não desconta na hora. Só desconta quando apertar PAGUEI 1 PARCELA.</p>
 <input type="text" id="mNome" placeholder="Ex: Viagem Sana, Roupa, Óculos">
-<input type="number" id="mVal" placeholder="Valor total R$ - Ex: 1000">
-<input type="number" id="mParc" placeholder="Quantas parcelas? Ex: 10 (à vista = 1)">
+<input type="number" id="mParc" placeholder="Comprei parcelado quantas vezes? Ex: 10 (à vista = 1)">
+<input type="number" id="mValorParc" placeholder="Cada parcela de quanto? Ex: 200">
+<div id="previaTotal" style="font-weight:900;color:#FFD700;margin-top:6px"></div>
 <button class="btn btn-verde" onclick="addMeta()">➕ CADASTRAR MEU SONHO / META</button>
 <div id="avisoMesMeta" style="margin-top:10px;font-weight:900;color:#FFD700"></div>
 </div></div>
@@ -249,18 +275,59 @@ document.getElementById('metaInput').addEventListener('input',()=>{ atualizar();
 document.getElementById('nomeInput').addEventListener('input',()=>{ atualizarMensagemDia(); });
 atualizar();
 
-// ===== ABA NOVA - METAS - NAO MEXEU EM NADA DO DIA =====
+// ===== ABAS - AGORA COM 3 ABAS =====
 function mostrarAba(qual){
   document.getElementById('abaDia').style.display = qual==='dia' ? 'block' : 'none';
+  document.getElementById('abaRec').style.display = qual==='rec' ? 'block' : 'none';
   document.getElementById('abaMetas').style.display = qual==='metas' ? 'block' : 'none';
   document.getElementById('btnAbaDia').className = qual==='dia' ? 'ativo' : 'inativo';
+  document.getElementById('btnAbaRec').className = qual==='rec' ? 'ativo' : 'inativo';
   document.getElementById('btnAbaMetas').className = qual==='metas' ? 'ativo' : 'inativo';
+  if(qual==='rec') renderRec();
   if(qual==='metas') renderMetas();
 }
-let metasDados = JSON.parse(localStorage.getItem('plin_metas')) || {metas:[], mesSalvo:''};
 function mesNome(d){ return d.toLocaleString('pt-BR',{month:'long',year:'numeric'}); }
 function mesAtualStr(){ return mesNome(new Date()); }
-// AUTOMATICO - NAO APAGA META BATIDA, NAO APAGA META ATIVA, SO AVISA QUE VIROU O MES
+
+// ===== ABA RECORRENCIA MENSAL - VOLTOU! =====
+let recDados = JSON.parse(localStorage.getItem('plin_rec')) || {contas:[], hist:[], mesSalvo:''};
+if(!recDados.mesSalvo){ recDados.mesSalvo = mesAtualStr(); localStorage.setItem('plin_rec', JSON.stringify(recDados)); }
+if(recDados.mesSalvo !== mesAtualStr()){
+  document.getElementById('avisoRec').innerText = '🔄 Virou o mês! '+recDados.mesSalvo+' guardado. Contas voltaram!';
+  recDados.mesSalvo = mesAtualStr(); localStorage.setItem('plin_rec', JSON.stringify(recDados));
+}
+function salvarRec(){ localStorage.setItem('plin_rec', JSON.stringify(recDados)); renderRec(); }
+function addRec(){
+  let n = document.getElementById('rNome').value;
+  let v = parseFloat(document.getElementById('rValor').value);
+  let d = parseInt(document.getElementById('rDia').value) || 1;
+  if(!n || !v){ alert('Preenche nome e valor!'); return; }
+  recDados.contas.push({n, v, dia:d, pagoMes:''});
+  document.getElementById('rNome').value=''; document.getElementById('rValor').value=''; document.getElementById('rDia').value='';
+  salvarRec();
+}
+function pagarRec(i){
+  let c = recDados.contas[i];
+  if(c.pagoMes === mesAtualStr()){ alert('Já pagou esse mês!'); return; }
+  c.pagoMes = mesAtualStr();
+  recDados.hist.unshift({n:c.n, v:c.v, mes:mesAtualStr(), data:new Date().toLocaleDateString('pt-BR')});
+  falar('Pagou '+c.n);
+  salvarRec();
+}
+function renderRec(){
+  document.getElementById('mesRecTxt').innerText = mesAtualStr().toUpperCase();
+  let tot = recDados.contas.reduce((s,c)=>s+c.v,0);
+  let pago = recDados.contas.filter(c=>c.pagoMes===mesAtualStr()).reduce((s,c)=>s+c.v,0);
+  document.getElementById('totalRec').innerText = 'Total do mês: '+fmt(tot)+' | Já pago: '+fmt(pago)+' | Falta: '+fmt(tot-pago);
+  document.getElementById('listaRec').innerHTML = recDados.contas.map((c,i)=>{
+    let ok = c.pagoMes===mesAtualStr();
+    return '<div class="meta-item"><b>🔁 '+c.n+' - '+fmt(c.v)+'</b><br><span style="font-size:13px">Vence todo dia '+c.dia+'</span><br>'+(ok ? '<span class="meta-ok">✅ PAGO EM '+mesAtualStr()+'</span>' : '<span style="color:#FFD700;font-weight:900">⏳ FALTA PAGAR ESTE MÊS</span>')+'<button class="btn '+(ok?'btn-verde':'btn-roxo')+'" style="padding:15px;font-size:16px" onclick="pagarRec('+i+')">'+(ok?'✅ PAGO':'💸 PAGUEI - '+fmt(c.v))+'</button></div>';
+  }).join('') || '<div style="font-size:13px;opacity:.8">Nenhuma conta ainda. Cadastra Aluguel, Creche, Colégio, Moto!</div>';
+  document.getElementById('histRec').innerHTML = recDados.hist.map(h=>'<div class="meta-item">📅 '+h.data+' - 🔁 '+h.n+' - '+fmt(h.v)+' - '+h.mes+'</div>').join('') || '<div style="font-size:13px;opacity:.8">Nenhum pagamento ainda.</div>';
+}
+
+// ===== ABA METAS - CORRIGIDA: QTD VEZES + VALOR DA PARCELA =====
+let metasDados = JSON.parse(localStorage.getItem('plin_metas')) || {metas:[], mesSalvo:''};
 let mesAgora = mesAtualStr();
 if(metasDados.mesSalvo && metasDados.mesSalvo !== mesAgora){
   document.getElementById('avisoMesMeta').innerText = '🔄 Virou o mês! '+metasDados.mesSalvo+' foi guardado. Suas metas continuam aqui!';
@@ -269,20 +336,29 @@ if(metasDados.mesSalvo && metasDados.mesSalvo !== mesAgora){
 }
 if(!metasDados.mesSalvo){ metasDados.mesSalvo = mesAgora; localStorage.setItem('plin_metas', JSON.stringify(metasDados)); }
 function salvarMetas(){ localStorage.setItem('plin_metas', JSON.stringify(metasDados)); renderMetas(); }
+function previaMeta(){
+  let q = parseInt(document.getElementById('mParc').value) || 0;
+  let vp = parseFloat(document.getElementById('mValorParc').value) || 0;
+  document.getElementById('previaTotal').innerText = (q>0 && vp>0) ? 'Total: '+q+' x '+fmt(vp)+' = '+fmt(q*vp) : '';
+}
+document.getElementById('mParc').addEventListener('input', previaMeta);
+document.getElementById('mValorParc').addEventListener('input', previaMeta);
 function addMeta(){
   let n = document.getElementById('mNome').value;
-  let v = parseFloat(document.getElementById('mVal').value);
   let p = parseInt(document.getElementById('mParc').value) || 1;
-  if(!n || !v){ alert('Preenche nome e valor!'); return; }
+  let vp = parseFloat(document.getElementById('mValorParc').value);
+  if(!n || !vp){ alert('Preenche nome, quantas vezes e valor de cada parcela!'); return; }
+  let v = p * vp;
   let agora = new Date();
-  metasDados.metas.push({n, v, parc:p, pagas:0, pago:0, status:'ativa', mesOrigem:mesNome(agora), criada:agora.toLocaleDateString('pt-BR')});
-  document.getElementById('mNome').value=''; document.getElementById('mVal').value=''; document.getElementById('mParc').value='';
+  metasDados.metas.push({n, v, parc:p, valorParc:vp, pagas:0, pago:0, status:'ativa', mesOrigem:mesNome(agora), criada:agora.toLocaleDateString('pt-BR')});
+  document.getElementById('mNome').value=''; document.getElementById('mParc').value=''; document.getElementById('mValorParc').value=''; document.getElementById('previaTotal').innerText='';
   salvarMetas();
 }
+function getVP(m){ return m.valorParc || (m.v / m.parc); }
 function pagarParcela(i){
   let m = metasDados.metas[i];
   if(m.status!=='ativa') return;
-  let vp = m.v / m.parc;
+  let vp = getVP(m);
   if(m.pagas >= m.parc){ alert('Já pagou tudo!'); return; }
   m.pagas++; m.pago += vp;
   alert('Pagou 1 parcela de '+m.n+' - '+fmt(vp));
@@ -304,10 +380,10 @@ function renderMetas(){
   let ativas = metasDados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='ativa');
   let conq = metasDados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='conquistada');
   document.getElementById('listaMetas').innerHTML = ativas.map(o=>{
-    let m=o.m; let perc=Math.round((m.pago/m.v)*100);
+    let m=o.m; let vp=getVP(m); let perc=Math.round((m.pago/m.v)*100);
     let acum = m.mesOrigem !== mesA;
     let txt = acum ? '<div class="meta-aviso">⚠️ NÃO BATEU EM '+m.mesOrigem.toUpperCase()+' - PULOU AUTOMATICAMENTE PARA '+mesA.toUpperCase()+'!</div>' : '<div style="font-size:13px;opacity:.8">Criada em '+m.mesOrigem+' - '+m.criada+'</div>';
-    return '<div class="meta-item"><b>🎯 '+m.n+' - '+fmt(m.v)+'</b>'+txt+'<div style="font-size:13px;margin-top:8px">Parcelas: '+m.pagas+' de '+m.parc+' | Já pagou '+fmt(m.pago)+' | Falta '+fmt(m.v-m.pago)+'</div><div class="meta-barra"><div style="width:'+perc+'%"></div></div><div style="font-size:13px">'+perc+'% do sonho</div><button class="btn btn-laranja" style="padding:15px;font-size:16px" onclick="pagarParcela('+o.idx+')">💸 PAGUEI 1 PARCELA - '+fmt(m.v/m.parc)+'</button><button class="btn btn-verde" style="padding:15px;font-size:16px" onclick="conquistar('+o.idx+')">🏆 BATEU A META, CONQUISTEI!</button></div>';
+    return '<div class="meta-item"><b>🎯 '+m.n+' - Total: '+fmt(m.v)+'</b><br><span style="font-size:13px">Comprei parcelado: '+m.parc+'x de '+fmt(vp)+'</span>'+txt+'<div style="font-size:13px;margin-top:8px">Parcelas: '+m.pagas+' de '+m.parc+' | Já pagou '+fmt(m.pago)+' | Falta '+fmt(m.v-m.pago)+'</div><div class="meta-barra"><div style="width:'+perc+'%"></div></div><div style="font-size:13px">'+perc+'% do sonho</div><button class="btn btn-laranja" style="padding:15px;font-size:16px" onclick="pagarParcela('+o.idx+')">💸 PAGUEI 1 PARCELA - '+fmt(vp)+'</button><button class="btn btn-verde" style="padding:15px;font-size:16px" onclick="conquistar('+o.idx+')">🏆 BATEU A META, CONQUISTEI!</button></div>';
   }).join('') || '<div style="font-size:13px;opacity:.8">Nenhuma meta ativa. Cadastra seu sonho aí em cima!</div>';
   document.getElementById('listaConq').innerHTML = conq.map(o=>{
     let m=o.m;
@@ -324,6 +400,7 @@ function renderMetas(){
     }).join('');
   }
 }
+renderRec();
 renderMetas();
 </script>
 </body>
