@@ -174,7 +174,7 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 </div>
 
 <div class="card">
-<p>🔥 METAS ATIVAS</p>
+<p>🔥 METAS A CONQUISTAR</p>
 <div id="listaMetas"></div>
 </div>
 <p>🏆 METAS CONQUISTADAS NESTE MÊS</p>
@@ -373,6 +373,10 @@ function conquistar(i){
   falar('Você conquistou '+m.n+'! Você é monstro!');
   salvarMetas();
 }
+  function excluirMeta(i){
+  let m = metasDados.metas[i];
+  if(confirm('Apagar a meta "'+m.n+'" ? Essa não volta mais!')){ metasDados.metas.splice(i,1); salvarMetas(); }
+}
 function renderMetas(){
   let mesA = mesAtualStr();
   let ativas = metasDados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='ativa');
@@ -382,7 +386,7 @@ function renderMetas(){
     let m=o.m; let vp=getVP(m); let perc=Math.round((m.pago/m.v)*100);
     let acum = m.mesOrigem !== mesA;
     let txt = acum ? '<div class="meta-aviso">⚠️ NÃO BATEU EM '+m.mesOrigem.toUpperCase()+' - PULOU AUTOMATICAMENTE PARA '+mesA.toUpperCase()+'!</div>' : '<div style="font-size:13px;opacity:.8">Criada em '+m.mesOrigem+' - '+m.criada+'</div>';
-    return '<div class="meta-item"><b>🎯 '+m.n+' - Total: '+fmt(m.v)+'</b><br><span style="font-size:13px">Comprei parcelado: '+m.parc+'x de '+fmt(vp)+'</span>'+txt+'<div style="font-size:13px;margin-top:8px">Parcelas: '+m.pagas+' de '+m.parc+' | Já pagou '+fmt(m.pago)+' | Falta '+fmt(m.v-m.pago)+'</div><div class="meta-barra"><div style="width:'+perc+'%"></div></div><div style="font-size:13px">'+perc+'% do sonho</div><button class="btn btn-laranja" style="padding:15px;font-size:16px" onclick="pagarParcela('+o.idx+')">💸 PAGUEI 1 PARCELA - '+fmt(vp)+'</button><button class="btn btn-verde" style="padding:15px;font-size:16px" onclick="conquistar('+o.idx+')">🏆 BATEU A META, CONQUISTEI!</button></div>';
+    return '<div class="meta-item"><b>🎯 '+m.n+' - Total: '+fmt(m.v)+'</b><br><span style="font-size:13px">Comprei parcelado: '+m.parc+'x de '+fmt(vp)+'</span>'+txt+'<div style="font-size:13px;margin-top:8px">Parcelas: '+m.pagas+' de '+m.parc+' | Já pagou '+fmt(m.pago)+' | Falta '+fmt(m.v-m.pago)+'</div><div class="meta-barra"><div style="width:'+perc+'%"></div></div><div style="font-size:13px">'+perc+'% do sonho</div><button class="btn btn-laranja" style="padding:15px;font-size:16px" onclick="pagarParcela('+o.idx+')">💸 PAGUEI 1 PARCELA - '+fmt(vp)+'</button><button class="btn btn-verde" style="padding:15px;font-size:16px" onclick="conquistar('+o.idx+')">🏆 BATEU A META, CONQUISTEI!</button> <button class="btn" style="padding:12px;font-size:14px;background:#ff4444;color:#fff;box-shadow:0 5px 0 #aa0000" onclick="excluirMeta('+o.idx+')">🗑️ APAGAR ESSA META</button> </div>';
   }).join('') || '<div style="font-size:13px;opacity:.8">Nenhuma meta ativa. Cadastra seu sonho aí em cima!</div>';
   document.getElementById('listaConq').innerHTML = conqMes.map(o=>{
     let m=o.m;
