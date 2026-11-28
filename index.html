@@ -166,6 +166,7 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <p style="font-size:13px;opacity:.8;margin-top:6px">Não desconta na hora. Só desconta quando apertar PAGUEI 1 PARCELA.</p>
 <input type="text" id="mNome" placeholder="Ex: Viagem Sana, Roupa, Óculos">
 <input type="number" id="mParc" placeholder="Comprei parcelado quantas vezes? Ex: 10 (à vista = 1)">
+<input type="number" id="mDia" placeholder="Vence todo dia quanto? Ex: 10">
 <input type="number" id="mValorParc" placeholder="Cada parcela de quanto? Ex: 200">
 <div id="previaTotal" style="font-weight:900;color:#FFD700;margin-top:6px"></div>
 <button class="btn btn-verde" onclick="addMeta()">➕ CADASTRAR MEU SONHO / META</button>
@@ -349,11 +350,13 @@ function addMeta(){
   let n = document.getElementById('mNome').value;
   let p = parseInt(document.getElementById('mParc').value) || 1;
   let vp = parseFloat(document.getElementById('mValorParc').value);
+  let diaMeta = parseInt(document.getElementById('mDia').value) || 10;
   if(!n || !vp){ alert('Preenche nome, quantas vezes e valor de cada parcela!'); return; }
   let v = p * vp;
   let agora = new Date();
-  metasDados.metas.push({n, v, parc:p, valorParc:vp, pagas:0, pago:0, status:'ativa', mesOrigem:mesNome(agora), criada:agora.toLocaleDateString('pt-BR')});
-  document.getElementById('mNome').value=''; document.getElementById('mParc').value=''; document.getElementById('mValorParc').value=''; document.getElementById('previaTotal').innerText='';
+  metasDados.metas.push({n, v, parc:p, valorParc:vp, dia:diaMeta, pagas:0, pago:0, status:'ativa', mesOrigem:mesNome(agora)});
+  if(p > 1){ recDados.contas.push({n:'🎯 Meta: ' + n, v:vp, dia:diaMeta, pagoMes:''}); salvarRec(); }
+  document.getElementById('mNome').value=''; document.getElementById('mParc').value=''; document.getElementById('mValorParc').value=''; document.getElementById('previaTotal').innerText='';document.getElementById('mDia').value='';
   salvarMetas();
 }
 function getVP(m){ return m.valorParc || (m.v / m.parc); }
