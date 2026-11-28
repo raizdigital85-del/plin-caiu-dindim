@@ -5,218 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Meu Bolso Virtual</title>
 <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { margin: 0; background: #0f172a; color: #fff; padding: 12px; }
-  h1 { text-align: center; font-size: 21px; }
-  .saldo { background: #22c55e; color: #000; padding: 14px; border-radius: 14px; text-align: center; margin-bottom: 10px; }
-  .saldo b { font-size: 26px; display: block; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-  .tabs button { flex: 1; padding: 11px; border: 0; border-radius: 10px; background: #1e293b; color: #fff; font-weight: bold; cursor: pointer; }
-  .tabs button.ativo { background: #22c55e; color: #000; }
-  .card { background: #1e293b; padding: 13px; border-radius: 14px; margin-bottom: 10px; }
-  input { width: 100%; padding: 11px; margin: 5px 0; border: 0; border-radius: 10px; font-size: 16px; }
-  .btn { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: #22c55e; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 5px; }
-  .btn2 { background: #f59e0b; }
-  .btn4 { background: #facc15; }
-  .item { background: #0f172a; padding: 11px; border-radius: 10px; margin-top: 10px; }
-  .barra { height: 12px; background: #334155; border-radius: 20px; overflow: hidden; margin: 7px 0; }
-  .barra div { height: 100%; background: #22c55e; }
-  small { color: #cbd5e1; }
-  .aviso { color: #facc15; font-weight: bold; }
-  .ok { color: #22c55e; font-weight: bold; }
-  .cal { background: #0f172a; padding: 11px; border-radius: 10px; margin-top: 10px; border: 1px solid #facc15; }
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f172a;color:#fff;padding:12px}
+h1{text-align:center;font-size:21px}
+.saldo{background:#22c55e;color:#000;padding:14px;border-radius:14px;text-align:center;margin-bottom:10px}
+.saldo b{font-size:26px;display:block}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:11px;border:0;border-radius:10px;background:#1e293b;color:#fff;font-weight:bold;cursor:pointer}
+.tabs button.ativo{background:#22c55e;color:#000}
+.card{background:#1e293b;padding:13px;border-radius:14px;margin-bottom:10px}
+input{width:100%;padding:11px;margin:5px 0;border:0;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;font-weight:bold;font-size:16px;cursor:pointer;margin-top:5px}
+.btn2{background:#f59e0b}.btn4{background:#facc15}
+.item{background:#0f172a;padding:11px;border-radius:10px;margin-top:10px}
+.barra{height:12px;background:#334155;border-radius:20px;overflow:hidden;margin:7px 0}
+.barra div{height:100%;background:#22c55e}
+small{color:#cbd5e1}.aviso{color:#facc15;font-weight:bold}.ok{color:#22c55e;font-weight:bold}
+.cal{background:#0f172a;padding:11px;border-radius:10px;margin-top:10px;border:1px solid #facc15}
 </style>
 </head>
 <body>
-
 <h1>💰 MEU BOLSO VIRTUAL</h1>
-
-<div class="saldo">
-  SALDO - SÓ DE NÚMERO
-  <b id="saldo">R$ 0,00</b>
-  <small id="mesAtual"></small>
-  <div id="avisoMes"></div>
-</div>
+<div class="saldo">SALDO - SÓ DE NÚMERO<b id="saldo">R$ 0,00</b><small id="mesAtual"></small><div id="avisoMes"></div></div>
 
 <div class="tabs">
-  <button id="t1" class="ativo" onclick="aba(1)">📅 DIA / VENDAS</button>
-  <button id="t2" onclick="aba(2)">🔁 RECORRENTE</button>
-  <button id="t3" onclick="aba(3)">🎯 METAS</button>
+<button id="t1" class="ativo" onclick="aba(1)">📅 DIA / VENDAS</button>
+<button id="t2" onclick="aba(2)">🔁 RECORRENTE</button>
+<button id="t3" onclick="aba(3)">🎯 METAS</button>
 </div>
 
-<!-- ABA 1 - VENDAS -->
 <div id="aba1" class="card">
-  <h3>📅 Venda do Dia</h3>
-  <input id="vDesc" placeholder="Ex: Vendi 1 óculos">
-  <input id="vVal" type="number" placeholder="Valor R$">
-  <button class="btn" onclick="addVenda()">➕ Cadastrar Venda e Somar no Saldo</button>
-  <div id="listaVendas"></div>
+<h3>📅 Venda do Dia</h3>
+<input id="vDesc" placeholder="Ex: Vendi 1 óculos">
+<input id="vVal" type="number" placeholder="Valor R$">
+<button class="btn" onclick="addVenda()">➕ Cadastrar Venda e Somar no Saldo</button>
+<div id="listaVendas"></div>
 </div>
 
-<!-- ABA 2 - RECORRENTE -->
 <div id="aba2" class="card" style="display:none">
-  <h3>🔁 Recorrente Mensal</h3>
-  <input id="rNome" placeholder="Ex: Aluguel, Colégio">
-  <input id="rVal" type="number" placeholder="Valor mensal R$">
-  <button class="btn" onclick="addRec()">➕ Cadastrar Conta Mensal</button>
-  <small>Não desconta na hora. Só desconta quando apertar PAGUEI.</small>
-  <div id="listaRec"></div>
+<h3>🔁 Recorrente Mensal</h3>
+<input id="rNome" placeholder="Ex: Aluguel, Colégio">
+<input id="rVal" type="number" placeholder="Valor mensal R$">
+<button class="btn" onclick="addRec()">➕ Cadastrar Conta Mensal</button>
+<small>Não desconta na hora. Só desconta quando apertar PAGUEI.</small>
+<div id="listaRec"></div>
 </div>
 
-<!-- ABA 3 - METAS -->
 <div id="aba3" class="card" style="display:none">
-  <h3>🎯 Meta Pessoal Mensal - É SÓ UM SONHO ATÉ PAGAR!</h3>
-  <input id="mNome" placeholder="Ex: Viagem Sana, Roupa, Óculos">
-  <input id="mVal" type="number" placeholder="Valor total R$ - Ex: 1000">
-  <input id="mParc" type="number" placeholder="Quantas parcelas? Ex: 10 (à vista = 1)">
-  <button class="btn" onclick="addMeta()">➕ Cadastrar Meu Sonho / Meta</button>
-
-  <h3>🔥 METAS ATIVAS</h3>
-  <div id="listaMetas"></div>
-
-  <h3>🏆 METAS CONQUISTADAS - DENTRO DA MESMA ABA 3 - NUNCA APAGA!</h3>
-  <div id="listaConq"></div>
-
-  <h3>📅 CALENDÁRIO DAS CONQUISTAS - GUARDADO PRA SEMPRE!</h3>
-  <div id="calendario"></div>
+<h3>🎯 Meta Pessoal Mensal - É SÓ UM SONHO ATÉ PAGAR!</h3>
+<input id="mNome" placeholder="Ex: Viagem Sana, Roupa, Óculos">
+<input id="mVal" type="number" placeholder="Valor total R$ - Ex: 1000">
+<input id="mParc" type="number" placeholder="Quantas parcelas? Ex: 10 (à vista = 1)">
+<button class="btn" onclick="addMeta()">➕ Cadastrar Meu Sonho / Meta</button>
+<h3>🔥 METAS ATIVAS</h3>
+<div id="listaMetas"></div>
+<h3>🏆 METAS CONQUISTADAS - DENTRO DA MESMA ABA 3 - NUNCA APAGA!</h3>
+<div id="listaConq"></div>
+<h3>📅 CALENDÁRIO DAS CONQUISTAS - GUARDADO PRA SEMPRE!</h3>
+<div id="calendario"></div>
 </div>
 
 <script>
 let dados = JSON.parse(localStorage.getItem('bolso')) || {saldo:0, vendas:[], rec:[], metas:[], mesSalvo:''};
-
-function fmt(v){
-  return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-}
-function mesNome(d){
-  return d.toLocaleString('pt-BR',{month:'long',year:'numeric'});
-}
-function mesAtualStr(){
-  return mesNome(new Date());
-}
-
-// ===== AUTOMATICO QUANDO VIRAR O MES =====
-// NAO APAGA: saldo, metas ativas, metas conquistadas, calendario
-// SO LIMPA: lista de vendas do mes anterior
+function fmt(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function mesNome(d){return d.toLocaleString('pt-BR',{month:'long',year:'numeric'})}
+function mesAtualStr(){return mesNome(new Date())}
+// ===== AUTOMÁTICO QUANDO VIRAR O MÊS =====
+// NÃO APAGA: saldo, metas ativas, metas conquistadas, calendário
+// SÓ LIMPA: lista de vendas do mês anterior
 let mesAgora = mesAtualStr();
 if(dados.mesSalvo && dados.mesSalvo !== mesAgora){
   document.getElementById('avisoMes').innerHTML = '🔄 Virou o mês! '+dados.mesSalvo+' foi guardado. Suas metas continuam aqui!';
-  dados.vendas = [];
+  dados.vendas = []; // só limpa vendas do dia, NUNCA as metas batidas!
   dados.mesSalvo = mesAgora;
   localStorage.setItem('bolso', JSON.stringify(dados));
 }
-if(!dados.mesSalvo){
-  dados.mesSalvo = mesAgora;
-  localStorage.setItem('bolso', JSON.stringify(dados));
-}
-
-function salvar(){
-  localStorage.setItem('bolso',JSON.stringify(dados));
-  render();
-}
-function aba(n){
-  [1,2,3].forEach(i=>{
-    document.getElementById('aba'+i).style.display = i===n ? 'block' : 'none';
-    document.getElementById('t'+i).classList.toggle('ativo', i===n);
-  });
-}
-function addVenda(){
-  let d = document.getElementById('vDesc').value;
-  let v = parseFloat(document.getElementById('vVal').value);
-  if(!d || !v) return alert('Preenche tudo!');
-  dados.saldo += v;
-  dados.vendas.push({d, v, data: new Date().toLocaleDateString('pt-BR')});
-  document.getElementById('vDesc').value = '';
-  document.getElementById('vVal').value = '';
-  salvar();
-}
-function addRec(){
-  let n = document.getElementById('rNome').value;
-  let v = parseFloat(document.getElementById('rVal').value);
-  if(!n || !v) return alert('Preenche tudo!');
-  dados.rec.push({n, v});
-  document.getElementById('rNome').value = '';
-  document.getElementById('rVal').value = '';
-  salvar();
-}
-function pagarRec(i){
-  dados.saldo -= dados.rec[i].v;
-  alert('Pagou '+dados.rec[i].n+' - Descontou '+fmt(dados.rec[i].v));
-  salvar();
-}
-function addMeta(){
-  let n = document.getElementById('mNome').value;
-  let v = parseFloat(document.getElementById('mVal').value);
-  let p = parseInt(document.getElementById('mParc').value) || 1;
-  if(!n || !v) return alert('Preenche nome e valor!');
-  let agora = new Date();
-  dados.metas.push({n, v, parc:p, pagas:0, pago:0, status:'ativa', mesOrigem:mesNome(agora), criada:agora.toLocaleDateString('pt-BR')});
-  document.getElementById('mNome').value = '';
-  document.getElementById('mVal').value = '';
-  document.getElementById('mParc').value = '';
-  salvar();
-}
-function pagarParcela(i){
-  let m = dados.metas[i];
-  if(m.status !== 'ativa') return;
-  let vp = m.v / m.parc;
-  if(m.pagas >= m.parc) return alert('Já pagou tudo!');
-  dados.saldo -= vp;
-  m.pagas++;
-  m.pago += vp;
-  alert('Pagou 1 parcela de '+m.n+' - Descontou '+fmt(vp));
-  salvar();
-}
-function conquistar(i){
-  let m = dados.metas[i];
-  if(m.pagas < m.parc){
-    if(!confirm('Ainda faltam '+(m.parc-m.pagas)+' parcelas. Marcar como conquistada mesmo assim?')) return;
-  }
-  m.status = 'conquistada';
-  let hoje = new Date();
-  m.dataConq = hoje.toLocaleDateString('pt-BR');
-  m.mesConq = mesNome(hoje);
-  salvar();
-}
-
+if(!dados.mesSalvo){ dados.mesSalvo = mesAgora; localStorage.setItem('bolso', JSON.stringify(dados)); }
+function salvar(){localStorage.setItem('bolso',JSON.stringify(dados)); render()}
+function aba(n){[1,2,3].forEach(i=>{document.getElementById('aba'+i).style.display=i===n?'block':'none';document.getElementById('t'+i).classList.toggle('ativo',i===n)})}
+function addVenda(){let d=document.getElementById('vDesc').value,v=parseFloat(document.getElementById('vVal').value);if(!d||!v)return alert('Preenche tudo!');dados.saldo+=v;dados.vendas.push({d,v,data:new Date().toLocaleDateString('pt-BR')});document.getElementById('vDesc').value='';document.getElementById('vVal').value='';salvar()}
+function addRec(){let n=document.getElementById('rNome').value,v=parseFloat(document.getElementById('rVal').value);if(!n||!v)return alert('Preenche tudo!');dados.rec.push({n,v});document.getElementById('rNome').value='';document.getElementById('rVal').value='';salvar()}
+function pagarRec(i){dados.saldo-=dados.rec[i].v;alert('Pagou '+dados.rec[i].n+' - Descontou '+fmt(dados.rec[i].v));salvar()}
+function addMeta(){let n=document.getElementById('mNome').value,v=parseFloat(document.getElementById('mVal').value),p=parseInt(document.getElementById('mParc').value)||1;if(!n||!v)return alert('Preenche nome e valor!');let agora=new Date();dados.metas.push({n,v,parc:p,pagas:0,pago:0,status:'ativa',mesOrigem:mesNome(agora),criada:agora.toLocaleDateString('pt-BR')});document.getElementById('mNome').value='';document.getElementById('mVal').value='';document.getElementById('mParc').value='';salvar()}
+function pagarParcela(i){let m=dados.metas[i];if(m.status!=='ativa')return;let vp=m.v/m.parc;if(m.pagas>=m.parc)return alert('Já pagou tudo!');dados.saldo-=vp;m.pagas++;m.pago+=vp;alert('Pagou 1 parcela de '+m.n+' - Descontou '+fmt(vp));salvar()}
+function conquistar(i){let m=dados.metas[i];if(m.pagas<m.parc){if(!confirm('Ainda faltam '+(m.parc-m.pagas)+' parcelas. Marcar como conquistada mesmo assim?'))return} m.status='conquistada';let hoje=new Date();m.dataConq=hoje.toLocaleDateString('pt-BR');m.mesConq=mesNome(hoje);salvar()}
 function render(){
-  document.getElementById('saldo').innerText = fmt(dados.saldo);
-  document.getElementById('mesAtual').innerText = 'Mês atual: ' + mesAtualStr();
-
-  document.getElementById('listaVendas').innerHTML = dados.vendas.map(x=>`<div class="item">✅ ${x.d} - ${fmt(x.v)} <small>(${x.data})</small></div>`).join('') || '<small>Nenhuma venda ainda.</small>';
-
-  document.getElementById('listaRec').innerHTML = dados.rec.map((x,i)=>`<div class="item">🔁 ${x.n} - ${fmt(x.v)}/mês<br><button class="btn btn2" onclick="pagarRec(${i})">💸 PAGUEI - Descontar</button></div>`).join('') || '<small>Nenhuma conta.</small>';
-
-  let mesA = mesAtualStr();
-  let ativas = dados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='ativa');
-  let conq = dados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='conquistada');
-
-  document.getElementById('listaMetas').innerHTML = ativas.map(o=>{
-    let m = o.m;
-    let perc = Math.round((m.pago/m.v)*100);
-    let acum = m.mesOrigem !== mesA;
-    let txt = acum ? `<div class="aviso">⚠️ NÃO BATEU EM ${m.mesOrigem.toUpperCase()} - PULOU AUTOMATICAMENTE PARA ${mesA.toUpperCase()}!</div>` : `<small>Criada em ${m.mesOrigem} - ${m.criada}</small>`;
-    return `<div class="item"><b>🎯 ${m.n} - ${fmt(m.v)}</b><br>${txt}<br><small>Parcelas: ${m.pagas} de ${m.parc} | Já pagou ${fmt(m.pago)} | Falta ${fmt(m.v-m.pago)}</small><div class="barra"><div style="width:${perc}%"></div></div><small>${perc}% do sonho</small><br><button class="btn btn2" onclick="pagarParcela(${o.idx})">💸 PAGUEI 1 PARCELA - ${fmt(m.v/m.parc)}</button><button class="btn btn4" onclick="conquistar(${o.idx})">🏆 BATEU A META, CONQUISTEI!</button></div>`;
-  }).join('') || '<small>Nenhuma meta ativa.</small>';
-
-  document.getElementById('listaConq').innerHTML = conq.map(o=>{
-    let m = o.m;
-    return `<div class="item" style="border:2px solid #facc15">🏆 ${m.n} - ${fmt(m.v)}<br><span class="ok">✅ CONQUISTOU EM ${m.dataConq} - NUNCA APAGA!</span><br><small>Era meta de ${m.mesOrigem}</small></div>`;
-  }).join('') || '<small>Nenhuma conquistada ainda.</small>';
-
-  if(conq.length===0){
-    document.getElementById('calendario').innerHTML = '<small>Nenhuma conquista no calendário ainda.</small>';
-  } else {
-    let porMes = {};
-    conq.forEach(o=>{
-      let chave = o.m.mesConq || 'Sem mês';
-      if(!porMes[chave]) porMes[chave] = [];
-      porMes[chave].push(o.m);
-    });
-    document.getElementById('calendario').innerHTML = Object.keys(porMes).map(mes=>{
-      let total = porMes[mes].reduce((s,x)=>s+x.v,0);
-      return `<div class="cal"><b>📅 ${mes.toUpperCase()} - ${porMes[mes].length} conquista(s) - Total: ${fmt(total)}</b><br>${porMes[mes].map(x=>`📅 ${x.dataConq} - 🏆 ${x.n} - ${fmt(x.v)} - Guardado pra sempre!`).join('<br>')}</div>`;
-    }).join('');
-  }
+document.getElementById('saldo').innerText=fmt(dados.saldo);
+document.getElementById('mesAtual').innerText='Mês atual: '+mesAtualStr();
+document.getElementById('listaVendas').innerHTML=dados.vendas.map(x=>`<div class="item">✅ ${x.d} - ${fmt(x.v)} <small>(${x.data})</small></div>`).join('')||'<small>Nenhuma venda ainda.</small>';
+document.getElementById('listaRec').innerHTML=dados.rec.map((x,i)=>`<div class="item">🔁 ${x.n} - ${fmt(x.v)}/mês<br><button class="btn btn2" onclick="pagarRec(${i})">💸 PAGUEI - Descontar</button></div>`).join('')||'<small>Nenhuma conta.</small>';
+let mesA=mesAtualStr();
+let ativas=dados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='ativa');
+let conq=dados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='conquistada');
+document.getElementById('listaMetas').innerHTML=ativas.map(o=>{let m=o.m,perc=Math.round((m.pago/m.v)*100);let acum=m.mesOrigem!==mesA;let txt=acum?`<div class="aviso">⚠️ NÃO BATEU EM ${m.mesOrigem.toUpperCase()} - PULOU AUTOMATICAMENTE PARA ${mesA.toUpperCase()}!</div>`:`<small>Criada em ${m.mesOrigem} - ${m.criada}</small>`;return `<div class="item"><b>🎯 ${m.n} - ${fmt(m.v)}</b><br>${txt}<br><small>Parcelas: ${m.pagas} de ${m.parc} | Já pagou ${fmt(m.pago)} | Falta ${fmt(m.v-m.pago)}</small><div class="barra"><div style="width:${perc}%"></div></div><small>${perc}% do sonho</small><br><button class="btn btn2" onclick="pagarParcela(${o.idx})">💸 PAGUEI 1 PARCELA - ${fmt(m.v/m.parc)}</button><button class="btn btn4" onclick="conquistar(${o.idx})">🏆 BATEU A META, CONQUISTEI!</button></div>`}).join('')||'<small>Nenhuma meta ativa.</small>';
+document.getElementById('listaConq').innerHTML=conq.map(o=>{let m=o.m;return `<div class="item" style="border:2px solid #facc15">🏆 ${m.n} - ${fmt(m.v)}<br><span class="ok">✅ CONQUISTOU EM ${m.dataConq} - NUNCA APAGA!</span><br><small>Era meta de ${m.mesOrigem}</small></div>`}).join('')||'<small>Nenhuma conquistada ainda.</small>';
+if(conq.length===0){document.getElementById('calendario').innerHTML='<small>Nenhuma conquista no calendário ainda.</small>';}
+else{let porMes={};conq.forEach(o=>{let chave=o.m.mesConq||'Sem mês';if(!porMes[chave])porMes[chave]=[];porMes[chave].push(o.m)});document.getElementById('calendario').innerHTML=Object.keys(porMes).map(mes=>{let total=porMes[mes].reduce((s,x)=>s+x.v,0);return `<div class="cal"><b>📅 ${mes.toUpperCase()} - ${porMes[mes].length} conquista(s) - Total: ${fmt(total)}</b><br>${porMes[mes].map(x=>`📅 ${x.dataConq} - 🏆 ${x.n} - ${fmt(x.v)} - Guardado pra sempre!`).join('<br>')}</div>`}).join('');}
 }
 render();
 </script>
