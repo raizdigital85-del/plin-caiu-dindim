@@ -304,7 +304,11 @@ function addRec(){
   document.getElementById('rNome').value=''; document.getElementById('rValor').value=''; document.getElementById('rDia').value='';
   salvarRec();
 }
-function pagarRec(i){
+function excluirRec(i){
+  let c = recDados.contas[i];
+  if(confirm('Apagar a conta "'+c.n+'" ? Essa não volta mais!')){ recDados.contas.splice(i,1); salvarRec(); }
+}
+  function pagarRec(i){
   let c = recDados.contas[i];
   if(c.pagoMes === mesAtualStr()){ alert('Já pagou esse mês!'); return; }
   c.pagoMes = mesAtualStr();
@@ -319,7 +323,7 @@ function renderRec(){
   document.getElementById('totalRec').innerText = 'Total do mês: '+fmt(tot)+' | Já pago: '+fmt(pago)+' | Falta: '+fmt(tot-pago);
   document.getElementById('listaRec').innerHTML = recDados.contas.map((c,i)=>{
     let ok = c.pagoMes===mesAtualStr();
-    return '<div class="meta-item"><b>🔁 '+c.n+' - '+fmt(c.v)+'</b><br><span style="font-size:13px">Vence todo dia '+c.dia+'</span><br>'+(ok ? '<span class="meta-ok">✅ PAGO EM '+mesAtualStr()+'</span>' : '<span style="color:#FFD700;font-weight:900">⏳ FALTA PAGAR ESTE MÊS</span>')+'<button class="btn '+(ok?'btn-verde':'btn-roxo')+'" style="padding:15px;font-size:16px" onclick="pagarRec('+i+')">'+(ok?'✅ PAGO':'💸 PAGUEI - '+fmt(c.v))+'</button></div>';
+    return '<div class="meta-item"><b>🔁 '+c.n+' - '+fmt(c.v)+'</b><br><span style="font-size:13px">Vence todo dia '+c.dia+'</span><br>'+(ok ? '<span class="meta-ok">✅ PAGO EM '+mesAtualStr()+'</span>' : '<span style="color:#FFD700;font-weight:900">⏳ FALTA PAGAR ESTE MÊS</span>')+'<button class="btn '+(ok?'btn-verde':'btn-roxo')+'" style="padding:15px;font-size:16px" onclick="pagarRec('+i+')">'+(ok?'✅ PAGO':'💸 PAGUEI - '+fmt(c.v))+'</button><button class="btn" style="padding:12px;font-size:14px;background:#ff4444;color:#fff;box-shadow:0 5px 0 #aa0000" onclick="excluirRec('+i+')">🗑️ APAGAR ESSA CONTA</button></div>';
   }).join('') || '<div style="font-size:13px;opacity:.8">Nenhuma conta ainda. Cadastra Aluguel, Creche, Colégio, Moto!</div>';
   document.getElementById('histRec').innerHTML = recDados.hist.map(h=>'<div class="meta-item">📅 '+h.data+' - 🔁 '+h.n+' - '+fmt(h.v)+' - '+h.mes+'</div>').join('') || '<div style="font-size:13px;opacity:.8">Nenhum pagamento ainda.</div>';
 }
