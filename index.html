@@ -66,7 +66,19 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <h1>💰 PLIN CAIU DINDIM</h1>
 <p class="frase-nova">Seu organizador de finanças do trabalho e pessoal, com recursos que te incentivam todos os dias. Junte dinheiro, bata suas metas e conquiste seus sonhos.</p>
 </div>
-
+<!-- CARD 1 - PRO + CONHECER -->
+<div style="max-width:420px;margin:15px auto">
+<div id="areaPro">
+<a href="https://buy.stripe.com/9B6dR95XwcWPcfx76y9EI0c" target="_blank" style="text-decoration:none"><button class="btn" style="background:#FFD700;color:#000;box-shadow:0 5px 0 #aa8800">👑 VIRAR PRO - R$ 21,99/mês</button></a>
+<button class="btn" style="background:#00ff88;color:#000;box-shadow:0 5px 0 #00aa55" onclick="conhecerGratis()">🎁 CONHECER POR 15 DIAS GRÁTIS</button>
+<p style="font-size:13px;opacity:.8;margin-top:6px">Conheça tudo sem pagar nada por 15 dias</p>
+</div>
+<div id="areaProAtivo" style="display:none;background:#0d2a16;border:2px solid #00ff88;padding:14px;border-radius:14px">
+<b style="color:#00ff88">✅ VOCÊ ESTÁ CONHECENDO O PRO!</b><br>
+<span id="diasRestantes" style="font-size:14px"></span><br>
+<a href="https://buy.stripe.com/9B6dR95XwcWPcfx76y9EI0c" target="_blank" style="text-decoration:none"><button class="btn" style="background:#FFD700;color:#000;box-shadow:0 5px 0 #aa8800;padding:14px;font-size:16px">👑 CONTINUAR NO PRO - R$ 21,99/mês</button></a>
+</div>
+</div>
 <!-- ABAS - AGORA COM 3 ABAS, RECORR. VOLTOU -->
 <div class="abas">
 <button id="btnAbaDia" class="ativo" onclick="mostrarAba('dia')">📅 DIA</button>
@@ -473,7 +485,31 @@ function renderMetas(){
     }).join('');
   }
 }
-renderRec();
+// CARD 2 - CONHECER 15 DIAS
+function verificarTrial(){
+  let inicio = localStorage.getItem('plin_trial_inicio');
+  if(!inicio) return;
+  let diasPassados = Math.floor((Date.now() - parseInt(inicio)) / (1000*60*60*24));
+  let restantes = 15 - diasPassados;
+  if(restantes <= 0){
+    localStorage.removeItem('plin_trial_inicio');
+    document.getElementById('areaPro').style.display='block';
+    document.getElementById('areaProAtivo').style.display='none';
+    return;
+  }
+  document.getElementById('areaPro').style.display='none';
+  document.getElementById('areaProAtivo').style.display='block';
+  document.getElementById('diasRestantes').innerText = 'Faltam ' + restantes + ' dias grátis para conhecer tudo. Aproveita!';
+}
+function conhecerGratis(){
+  if(localStorage.getItem('plin_trial_inicio')){ verificarTrial(); return; }
+  if(!confirm('Bora conhecer o PRO por 15 dias grátis, sem pagar nada?')) return;
+  localStorage.setItem('plin_trial_inicio', Date.now().toString());
+  falar('Bem vindo ao Pro! Você tem quinze dias grátis para conhecer tudo!');
+  verificarTrial();
+}
+verificarTrial();
+  renderRec();
 renderMetas();
 </script>
 </body>
