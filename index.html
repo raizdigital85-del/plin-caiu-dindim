@@ -3,244 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLIN CAIU DINDIM 💰</title>
+<title>Meu Bolso Virtual</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a0a0a;color:#fff;text-align:center;padding:20px 15px 50px}
-.header{background:linear-gradient(135deg,#FFD700,#FFA500,#00ff88);padding:25px 15px;border-radius:18px;color:#000}
-.header h1{font-size:32px}
-.header .frase-nova{font-size:22px;font-weight:900;line-height:1.4;margin-top:10px}
-.abas{display:flex;gap:10px;max-width:420px;margin:15px auto}
-.abas button{flex:1;padding:14px;font-size:15px;font-weight:900;border:none;border-radius:12px;cursor:pointer}
-.aba-ativa{background:#FFD700;color:#000}
-.aba-inativa{background:#1a1a1a;color:#fff;border:2px solid #333}
-.top3{display:flex;gap:10px;max-width:420px;margin:15px auto}
-.top3 div{flex:1;padding:15px 5px;border-radius:14px}
-.verde{background:#0d2a16;border:2px solid #00ff88}
-.vermelho{background:#2a0d0d;border:2px solid #ff4444}
-.azul{background:#0d1a2a;border:2px solid #00bfff}
-.top3 small{font-size:12px;font-weight:900}
-.top3 b{font-size:19px;display:block;margin-top:5px}
-.card{background:#1a1a1a;padding:18px;border-radius:14px;max-width:420px;margin:15px auto;border-left:5px solid #FFD700}
-.big{font-size:42px;font-weight:900;color:#00ff88}
-.meta{font-size:22px;font-weight:900;color:#FFD700}
-input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18px;margin:8px 0;background:#fff;color:#000}
-.btn{padding:20px;font-size:20px;font-weight:900;border:none;border-radius:14px;width:100%;max-width:420px;cursor:pointer;margin-top:8px}
-.btn-verde{background:#00ff88;color:#000;box-shadow:0 5px 0 #00aa55}
-.btn-laranja{background:#ff8800;color:#000;box-shadow:0 5px 0 #aa5500}
-.btn-roxo{background:#c44dff;color:#fff;box-shadow:0 5px 0 #7a00aa}
-.btn:active{transform:translateY(3px);box-shadow:none}
-.btn2{background:#FFD700;color:#000;padding:14px;font-size:16px;font-weight:900;border:none;border-radius:10px;width:100%;max-width:420px;cursor:pointer;margin-top:10px}
-.frase{background:#0d2a16;border:2px solid #00ff88;padding:18px;border-radius:14px;max-width:420px;margin:15px auto;font-size:19px;font-weight:bold;min-height:70px}
-.hist{text-align:left;max-width:420px;margin:15px auto;background:#111;padding:15px;border-radius:12px}
-.hist div{padding:10px 0;border-bottom:1px solid #222;display:flex;justify-content:space-between;gap:8px}
-.tag{font-size:12px;padding:3px 7px;border-radius:20px;color:#fff;white-space:nowrap}
-.tag-e{background:#00aa55}
-.tag-m{background:#ff8800;color:#000}
-.tag-p{background:#c44dff}
-.legenda{max-width:420px;margin:10px auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:12px;font-weight:bold}
-.legenda span{padding:6px 10px;border-radius:20px}
-.detalhe{max-width:420px;margin:0 auto;display:flex;gap:10px;font-size:13px}
-.detalhe div{flex:1;background:#1a1a1a;padding:10px;border-radius:10px}
-.blocao-meta{background:linear-gradient(135deg,#00C853 0%,#FFD700 50%,#FF6D00 100%);border-radius:20px;padding:4px;margin:0}
-.blocao-meta-interno{background:#1a1a1a;border-radius:16px;padding:18px}
-.mensagem-dia{background:rgba(255,255,255,0.95);color:#1a1a1a;border-radius:12px;padding:14px;margin-top:14px;font-size:19px;font-weight:800;line-height:1.4}
-.saldo-geral{background:linear-gradient(135deg,#00ff88,#00aa55);color:#000;padding:20px;border-radius:14px;max-width:420px;margin:15px auto}
-.saldo-trabalho{background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;padding:20px;border-radius:14px;max-width:420px;margin:15px auto}
-.saldo-recorrente{background:#1a1a1a;border:2px solid #c44dff;padding:18px;border-radius:14px;max-width:420px;margin:15px auto}
-.saldo-big{font-size:36px;font-weight:900}
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { margin: 0; background: #0f172a; color: #fff; padding: 12px; }
+  h1 { text-align: center; font-size: 21px; }
+  .saldo { background: #22c55e; color: #000; padding: 14px; border-radius: 14px; text-align: center; margin-bottom: 10px; }
+  .saldo b { font-size: 26px; display: block; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tabs button { flex: 1; padding: 11px; border: 0; border-radius: 10px; background: #1e293b; color: #fff; font-weight: bold; cursor: pointer; }
+  .tabs button.ativo { background: #22c55e; color: #000; }
+  .card { background: #1e293b; padding: 13px; border-radius: 14px; margin-bottom: 10px; }
+  input { width: 100%; padding: 11px; margin: 5px 0; border: 0; border-radius: 10px; font-size: 16px; }
+  .btn { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: #22c55e; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 5px; }
+  .btn2 { background: #f59e0b; }
+  .btn4 { background: #facc15; }
+  .item { background: #0f172a; padding: 11px; border-radius: 10px; margin-top: 10px; }
+  .barra { height: 12px; background: #334155; border-radius: 20px; overflow: hidden; margin: 7px 0; }
+  .barra div { height: 100%; background: #22c55e; }
+  small { color: #cbd5e1; }
+  .aviso { color: #facc15; font-weight: bold; }
+  .ok { color: #22c55e; font-weight: bold; }
+  .cal { background: #0f172a; padding: 11px; border-radius: 10px; margin-top: 10px; border: 1px solid #facc15; }
 </style>
 </head>
 <body>
-<div class="header">
-<h1>💰 PLIN CAIU DINDIM</h1>
-<p class="frase-nova">Seu organizador de finanças do trabalho e pessoal, com recursos que te incentivam todos os dias. Junte dinheiro, bata suas metas e conquiste seus sonhos.</p>
+
+<h1>💰 MEU BOLSO VIRTUAL</h1>
+
+<div class="saldo">
+  SALDO - SÓ DE NÚMERO
+  <b id="saldo">R$ 0,00</b>
+  <small id="mesAtual"></small>
+  <div id="avisoMes"></div>
 </div>
-<div class="abas">
-<button id="btnAbaDia" class="aba-ativa" onclick="mostrarAba('dia')">📅 DIA / VENDAS</button>
-<button id="btnAbaRec" class="aba-inativa" onclick="mostrarAba('rec')">🔁 RECORRENTE MENSAL</button>
+
+<div class="tabs">
+  <button id="t1" class="ativo" onclick="aba(1)">📅 DIA / VENDAS</button>
+  <button id="t2" onclick="aba(2)">🔁 RECORRENTE</button>
+  <button id="t3" onclick="aba(3)">🎯 METAS</button>
 </div>
-<div id="abaDia">
-<div class="top3">
-<div class="verde"><small>🟢 ENTROU</small><b id="tEntrou">R$ 0,00</b></div>
-<div class="vermelho"><small>🔴 SAIU</small><b id="tSaiu">R$ 0,00</b></div>
-<div class="azul"><small>🔵 SOBROU</small><b id="tSobrou">R$ 0,00</b></div>
+
+<!-- ABA 1 - VENDAS -->
+<div id="aba1" class="card">
+  <h3>📅 Venda do Dia</h3>
+  <input id="vDesc" placeholder="Ex: Vendi 1 óculos">
+  <input id="vVal" type="number" placeholder="Valor R$">
+  <button class="btn" onclick="addVenda()">➕ Cadastrar Venda e Somar no Saldo</button>
+  <div id="listaVendas"></div>
 </div>
-<div class="detalhe">
-<div>🧊 Material<br><b id="tMat">R$ 0,00</b></div>
-<div>👤 Pessoal / Recorr.<br><b id="tPes">R$ 0,00</b></div>
+
+<!-- ABA 2 - RECORRENTE -->
+<div id="aba2" class="card" style="display:none">
+  <h3>🔁 Recorrente Mensal</h3>
+  <input id="rNome" placeholder="Ex: Aluguel, Colégio">
+  <input id="rVal" type="number" placeholder="Valor mensal R$">
+  <button class="btn" onclick="addRec()">➕ Cadastrar Conta Mensal</button>
+  <small>Não desconta na hora. Só desconta quando apertar PAGUEI.</small>
+  <div id="listaRec"></div>
 </div>
-<div class="legenda">
-<span style="background:#00aa55">🟢 ENTROU = Dinheiro que chegou</span>
-<span style="background:#ff8800;color:#000">🟠 MATERIAL = Gelo, sacola, mercadoria</span>
-<span style="background:#c44dff">🟣 PESSOAL = Lanche, ônibus, conta do mês</span>
+
+<!-- ABA 3 - METAS -->
+<div id="aba3" class="card" style="display:none">
+  <h3>🎯 Meta Pessoal Mensal - É SÓ UM SONHO ATÉ PAGAR!</h3>
+  <input id="mNome" placeholder="Ex: Viagem Sana, Roupa, Óculos">
+  <input id="mVal" type="number" placeholder="Valor total R$ - Ex: 1000">
+  <input id="mParc" type="number" placeholder="Quantas parcelas? Ex: 10 (à vista = 1)">
+  <button class="btn" onclick="addMeta()">➕ Cadastrar Meu Sonho / Meta</button>
+
+  <h3>🔥 METAS ATIVAS</h3>
+  <div id="listaMetas"></div>
+
+  <h3>🏆 METAS CONQUISTADAS - DENTRO DA MESMA ABA 3 - NUNCA APAGA!</h3>
+  <div id="listaConq"></div>
+
+  <h3>📅 CALENDÁRIO DAS CONQUISTAS - GUARDADO PRA SEMPRE!</h3>
+  <div id="calendario"></div>
 </div>
-<div class="card">
-<p>HOJE VOCÊ JÁ FEZ DE VENDA</p>
-<div class="big" id="total">R$ 0,00</div>
-<p>Vendas hoje: <b id="qtd">0</b></p>
-</div>
-<div class="card">
-<div class="blocao-meta"><div class="blocao-meta-interno">
-<p>🎯 SUA META DE HOJE</p>
-<input type="text" id="nomeInput" value="João" placeholder="Seu nome ex: João">
-<input type="number" id="metaInput" value="200" placeholder="Meta do dia ex: 200">
-<div class="meta" id="metaTxt">Meta: R$ 200,00</div>
-<div id="falta">Falta R$ 200,00 pra bater a meta!</div>
-<div style="background:#333;height:18px;border-radius:10px;margin-top:10px;overflow:hidden"><div id="barra" style="background:#00ff88;height:100%;width:0%"></div></div>
-<div class="mensagem-dia">💬 <span id="mensagemDia">Bora, João! Hoje é o dia de você arrebentar!</span></div>
-</div></div>
-</div>
-<div id="frase" class="frase">☀️ Bom dia, guerreiro do sol! Bora fazer a primeira venda e ouvir o PLIN!</div>
-<div style="max-width:420px;margin:0 auto">
-<p style="text-align:left;font-weight:900;margin-top:10px">🟢 1 - ENTROU DINHEIRO</p>
-<input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate">
-<input type="number" id="valor" placeholder="Valor ex: 10">
-<button class="btn btn-verde" onclick="vendeu()">💰 PLIN! ENTROU DINDIM!</button>
-<p style="text-align:left;font-weight:900;margin-top:20px">🟠 2 - SAIU MATERIAL DO DIA</p>
-<input type="text" id="matDesc" placeholder="O que gastou? Ex: Gelo, Sacola">
-<input type="number" id="matValor" placeholder="Valor ex: 15">
-<button class="btn btn-laranja" onclick="saiuMaterial()">🧊 SAIU MATERIAL</button>
-<p style="text-align:left;font-weight:900;margin-top:20px">🟣 3 - SAIU PESSOAL / RECORRENTE</p>
-<input type="text" id="pesDesc" placeholder="O que gastou? Ex: Lanche, Aluguel">
-<input type="number" id="pesValor" placeholder="Valor ex: 20">
-<select id="pesTipo"><option value="Pessoal - só hoje">👤 Pessoal - só hoje</option><option value="Recorrente - todo mês">🔁 Recorrente - todo mês</option></select>
-<button class="btn btn-roxo" onclick="saiuPessoal()">👤 SAIU PESSOAL / RECORRENTE</button>
-<button class="btn2" onclick="zerar()">🔄 Zerar o dia</button>
-</div>
-<div class="hist" id="historico"><b>📋 TUDO DE HOJE</b><div><span>Nenhum movimento ainda</span></div></div>
-</div>
-<div id="abaRec" style="display:none">
-<div style="max-width:420px;margin:0 auto;text-align:center">
-<div style="font-size:20px;font-weight:900;color:#c44dff">🔁 SALDO PESSOAL RECORRENTE MENSAL</div>
-<div style="font-size:13px;opacity:.8;margin-top:5px">Só o que você cadastrou como recorrente - só muda de mês em mês</div>
-<div id="mesAtual" style="font-size:14px;font-weight:900;margin-top:5px;color:#FFD700"></div>
-</div>
-<div class="saldo-geral">
-<div style="font-weight:900;font-size:16px">💰 SALDO GERAL DO MÊS - TUDO JUNTO</div>
-<div style="font-size:13px;margin-top:5px">Entrou no mês - Material - Pessoal hoje - Recorrente mensal</div>
-<div class="saldo-big" id="saldoGeral">R$ 0,00</div>
-<div id="detalheGeral" style="font-size:13px;font-weight:bold"></div>
-</div>
-<div class="saldo-trabalho">
-<div style="font-weight:900;font-size:16px">☀️ SALDO SÓ DO TRABALHO - SEM RECORRENTE</div>
-<div style="font-size:13px;margin-top:5px">Entrou no mês - Material - Pessoal hoje (SEM conta do mês)</div>
-<div class="saldo-big" id="saldoTrabalho">R$ 0,00</div>
-<div id="detalheTrabalho" style="font-size:13px;font-weight:bold"></div>
-</div>
-<div class="saldo-recorrente">
-<div style="font-weight:900;font-size:16px;color:#c44dff">🔁 TOTAL RECORRENTE MENSAL</div>
-<div style="font-size:13px;opacity:.8">Só investimento grande pessoal - conta do mês</div>
-<div class="saldo-big" id="totalRecorrente" style="color:#c44dff">R$ 0,00</div>
-</div>
-<div class="hist" id="historicoRec"><b>📋 SÓ AS CONTAS RECORRENTES</b><div><span>Nenhuma conta recorrente ainda</span></div></div>
-<div style="max-width:420px;margin:15px auto"><button class="btn btn-roxo" onclick="mostrarAba('dia')">⬅ VOLTAR PRA VENDAS</button></div>
-</div>
+
 <script>
-let total=0, qtd=0;
-let entrou=0, saiuMat=0, saiuPesHoje=0, saiuRecorrente=0;
-let vendas=[];
-let listaRecorrente=[];
-function fmt(v){ return 'R$ '+v.toFixed(2).replace('.',','); }
-function falar(txt){ try{ let u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=1.1; speechSynthesis.speak(u);}catch(e){} }
-function mostrarAba(qual){
-  document.getElementById('abaDia').style.display = qual=='dia' ? 'block' : 'none';
-  document.getElementById('abaRec').style.display = qual=='rec' ? 'block' : 'none';
-  document.getElementById('btnAbaDia').className = qual=='dia' ? 'aba-ativa' : 'aba-inativa';
-  document.getElementById('btnAbaRec').className = qual=='rec' ? 'aba-ativa' : 'aba-inativa';
-  atualizar();
+let dados = JSON.parse(localStorage.getItem('bolso')) || {saldo:0, vendas:[], rec:[], metas:[], mesSalvo:''};
+
+function fmt(v){
+  return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 }
-const mensagensDia = ["Bora, {nome}! Hoje é o dia de você arrebentar!","{nome}, hoje você vai mais longe! Foco na meta que o sonho vem!","E aí, {nome}! Hoje é dia de vitória, bora bater essa meta!","{nome}, lembra do seu sonho? É hoje que você chega mais perto dele!","Vai com tudo, {nome}! Cada venda de hoje é um passo pro seu sonho!","{nome}, você é capaz! Bora fazer hoje ser o seu melhor dia!","Acorda, {nome}! O sonho não espera, bora pra cima!"];
-function atualizarMensagemDia(){
-  let nome = (document.getElementById('nomeInput').value || 'João').trim() || 'João';
-  let dia = new Date().getDate() % mensagensDia.length;
-  document.getElementById('mensagemDia').innerText = mensagensDia[dia].replaceAll('{nome}', nome);
+function mesNome(d){
+  return d.toLocaleString('pt-BR',{month:'long',year:'numeric'});
 }
-function atualizarMes(){
-  let meses = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  let agora = new Date();
-  document.getElementById('mesAtual').innerText = "📅 Mês de " + meses[agora.getMonth()] + " - cálculo automático";
+function mesAtualStr(){
+  return mesNome(new Date());
 }
-function atualizar(){
-  let saiuTotal = saiuMat + saiuPesHoje + saiuRecorrente;
-  document.getElementById('tEntrou').innerText=fmt(entrou);
-  document.getElementById('tSaiu').innerText=fmt(saiuTotal);
-  document.getElementById('tSobrou').innerText=fmt(entrou-saiuTotal);
-  document.getElementById('tMat').innerText=fmt(saiuMat);
-  document.getElementById('tPes').innerText=fmt(saiuPesHoje+saiuRecorrente);
-  document.getElementById('total').innerText=fmt(total);
-  document.getElementById('qtd').innerText=qtd;
-  let meta=parseFloat(document.getElementById('metaInput').value)||200;
-  document.getElementById('metaTxt').innerText='Meta: '+fmt(meta);
-  let falta=meta-total;
-  let pct=Math.min(100,(total/meta)*100);
-  document.getElementById('barra').style.width=pct+'%';
-  document.getElementById('falta').innerText = falta<=0 ? '🔥 META BATIDA! Você é monstro do sol!' : 'Falta '+fmt(falta)+' pra bater a meta!';
-  let html='<b>📋 TUDO DE HOJE</b>';
-  if(vendas.length==0) html+='<div><span>Nenhum movimento ainda</span></div>';
-  vendas.forEach(x=>{
-    let tag = x.tipo=='E' ? '<span class="tag tag-e">ENTROU</span>' : x.tipo=='M' ? '<span class="tag tag-m">MATERIAL</span>' : '<span class="tag tag-p">PESSOAL</span>';
-    let sinal = x.tipo=='E' ? '+' : '-';
-    let cor = x.tipo=='E' ? '#00ff88' : '#ff4444';
-    html+='<div><span>'+x.hora+' - '+tag+'<br>'+x.p+'</span><b style="color:'+cor+'">'+sinal+fmt(x.v)+'</b></div>';
+
+// ===== AUTOMATICO QUANDO VIRAR O MES =====
+// NAO APAGA: saldo, metas ativas, metas conquistadas, calendario
+// SO LIMPA: lista de vendas do mes anterior
+let mesAgora = mesAtualStr();
+if(dados.mesSalvo && dados.mesSalvo !== mesAgora){
+  document.getElementById('avisoMes').innerHTML = '🔄 Virou o mês! '+dados.mesSalvo+' foi guardado. Suas metas continuam aqui!';
+  dados.vendas = [];
+  dados.mesSalvo = mesAgora;
+  localStorage.setItem('bolso', JSON.stringify(dados));
+}
+if(!dados.mesSalvo){
+  dados.mesSalvo = mesAgora;
+  localStorage.setItem('bolso', JSON.stringify(dados));
+}
+
+function salvar(){
+  localStorage.setItem('bolso',JSON.stringify(dados));
+  render();
+}
+function aba(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('aba'+i).style.display = i===n ? 'block' : 'none';
+    document.getElementById('t'+i).classList.toggle('ativo', i===n);
   });
-  document.getElementById('historico').innerHTML=html;
-  let saldoGeral = entrou - saiuMat - saiuPesHoje - saiuRecorrente;
-  let saldoTrabalho = entrou - saiuMat - saiuPesHoje;
-  document.getElementById('saldoGeral').innerText = fmt(saldoGeral);
-  document.getElementById('detalheGeral').innerText = fmt(entrou)+' - '+fmt(saiuMat)+' - '+fmt(saiuPesHoje)+' - '+fmt(saiuRecorrente);
-  document.getElementById('saldoTrabalho').innerText = fmt(saldoTrabalho);
-  document.getElementById('detalheTrabalho').innerText = fmt(entrou)+' - '+fmt(saiuMat)+' - '+fmt(saiuPesHoje);
-  document.getElementById('totalRecorrente').innerText = fmt(saiuRecorrente);
-  let htmlRec='<b>📋 SÓ AS CONTAS RECORRENTES</b>';
-  if(listaRecorrente.length==0) htmlRec+='<div><span>Nenhuma conta recorrente ainda</span></div>';
-  listaRecorrente.forEach(x=>{ htmlRec+='<div><span>'+x.hora+' - 🔁 '+x.p+'</span><b style="color:#ff4444">-'+fmt(x.v)+'</b></div>'; });
-  document.getElementById('historicoRec').innerHTML=htmlRec;
-  atualizarMensagemDia(); atualizarMes();
 }
-function vendeu(){
-  let p=document.getElementById('produto').value || 'Venda';
-  let v=parseFloat(document.getElementById('valor').value);
-  if(!v){ alert('Coloca o valor, amigo!'); return; }
-  total+=v; qtd++; entrou+=v;
-  vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E'});
-  document.getElementById('frase').innerText='🎉 PLIN! CAIU DINDIM! + '+fmt(v);
-  falar('Plin! Caiu dindim! Entrou '+v+' reais');
-  document.getElementById('valor').value=''; document.getElementById('produto').value='';
-  atualizar();
+function addVenda(){
+  let d = document.getElementById('vDesc').value;
+  let v = parseFloat(document.getElementById('vVal').value);
+  if(!d || !v) return alert('Preenche tudo!');
+  dados.saldo += v;
+  dados.vendas.push({d, v, data: new Date().toLocaleDateString('pt-BR')});
+  document.getElementById('vDesc').value = '';
+  document.getElementById('vVal').value = '';
+  salvar();
 }
-function saiuMaterial(){
-  let p=document.getElementById('matDesc').value || 'Material';
-  let v=parseFloat(document.getElementById('matValor').value);
-  if(!v){ alert('Coloca o valor do material!'); return; }
-  saiuMat+=v;
-  vendas.unshift({p:'🧊 '+p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'M'});
-  document.getElementById('frase').innerText='🧊 Saiu material: '+fmt(v)+' - '+p;
-  falar('Saiu material '+v+' reais');
-  document.getElementById('matValor').value=''; document.getElementById('matDesc').value='';
-  atualizar();
+function addRec(){
+  let n = document.getElementById('rNome').value;
+  let v = parseFloat(document.getElementById('rVal').value);
+  if(!n || !v) return alert('Preenche tudo!');
+  dados.rec.push({n, v});
+  document.getElementById('rNome').value = '';
+  document.getElementById('rVal').value = '';
+  salvar();
 }
-function saiuPessoal(){
-  let p=document.getElementById('pesDesc').value || 'Pessoal';
-  let v=parseFloat(document.getElementById('pesValor').value);
-  let tipo=document.getElementById('pesTipo').value;
-  if(!v){ alert('Coloca o valor!'); return; }
-  let ehRecorrente = tipo.includes('Recorrente');
-  if(ehRecorrente){
-    saiuRecorrente+=v;
-    listaRecorrente.unshift({p:p+' ('+tipo+')',v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});
-  } else { saiuPesHoje+=v; }
-  vendas.unshift({p:'👤 '+p+' ('+tipo+')',v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'P'});
-  document.getElementById('frase').innerText='👤 Saiu pessoal: '+fmt(v)+' - '+p;
-  falar('Saiu pessoal '+v+' reais');
-  document.getElementById('pesValor').value=''; document.getElementById('pesDesc').value='';
-  atualizar();
-  if(ehRecorrente){ mostrarAba('rec'); }
+function pagarRec(i){
+  dados.saldo -= dados.rec[i].v;
+  alert('Pagou '+dados.rec[i].n+' - Descontou '+fmt(dados.rec[i].v));
+  salvar();
 }
-function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;entrou=0;saiuMat=0;saiuPesHoje=0;saiuRecorrente=0;vendas=[];listaRecorrente=[]; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; atualizar(); } }
-document.getElementById('metaInput').addEventListener('input',()=>{ atualizar(); });
-document.getElementById('nomeInput').addEventListener('input',()=>{ atualizarMensagemDia(); });
-atualizar();
+function addMeta(){
+  let n = document.getElementById('mNome').value;
+  let v = parseFloat(document.getElementById('mVal').value);
+  let p = parseInt(document.getElementById('mParc').value) || 1;
+  if(!n || !v) return alert('Preenche nome e valor!');
+  let agora = new Date();
+  dados.metas.push({n, v, parc:p, pagas:0, pago:0, status:'ativa', mesOrigem:mesNome(agora), criada:agora.toLocaleDateString('pt-BR')});
+  document.getElementById('mNome').value = '';
+  document.getElementById('mVal').value = '';
+  document.getElementById('mParc').value = '';
+  salvar();
+}
+function pagarParcela(i){
+  let m = dados.metas[i];
+  if(m.status !== 'ativa') return;
+  let vp = m.v / m.parc;
+  if(m.pagas >= m.parc) return alert('Já pagou tudo!');
+  dados.saldo -= vp;
+  m.pagas++;
+  m.pago += vp;
+  alert('Pagou 1 parcela de '+m.n+' - Descontou '+fmt(vp));
+  salvar();
+}
+function conquistar(i){
+  let m = dados.metas[i];
+  if(m.pagas < m.parc){
+    if(!confirm('Ainda faltam '+(m.parc-m.pagas)+' parcelas. Marcar como conquistada mesmo assim?')) return;
+  }
+  m.status = 'conquistada';
+  let hoje = new Date();
+  m.dataConq = hoje.toLocaleDateString('pt-BR');
+  m.mesConq = mesNome(hoje);
+  salvar();
+}
+
+function render(){
+  document.getElementById('saldo').innerText = fmt(dados.saldo);
+  document.getElementById('mesAtual').innerText = 'Mês atual: ' + mesAtualStr();
+
+  document.getElementById('listaVendas').innerHTML = dados.vendas.map(x=>`<div class="item">✅ ${x.d} - ${fmt(x.v)} <small>(${x.data})</small></div>`).join('') || '<small>Nenhuma venda ainda.</small>';
+
+  document.getElementById('listaRec').innerHTML = dados.rec.map((x,i)=>`<div class="item">🔁 ${x.n} - ${fmt(x.v)}/mês<br><button class="btn btn2" onclick="pagarRec(${i})">💸 PAGUEI - Descontar</button></div>`).join('') || '<small>Nenhuma conta.</small>';
+
+  let mesA = mesAtualStr();
+  let ativas = dados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='ativa');
+  let conq = dados.metas.map((m,idx)=>({m,idx})).filter(o=>o.m.status==='conquistada');
+
+  document.getElementById('listaMetas').innerHTML = ativas.map(o=>{
+    let m = o.m;
+    let perc = Math.round((m.pago/m.v)*100);
+    let acum = m.mesOrigem !== mesA;
+    let txt = acum ? `<div class="aviso">⚠️ NÃO BATEU EM ${m.mesOrigem.toUpperCase()} - PULOU AUTOMATICAMENTE PARA ${mesA.toUpperCase()}!</div>` : `<small>Criada em ${m.mesOrigem} - ${m.criada}</small>`;
+    return `<div class="item"><b>🎯 ${m.n} - ${fmt(m.v)}</b><br>${txt}<br><small>Parcelas: ${m.pagas} de ${m.parc} | Já pagou ${fmt(m.pago)} | Falta ${fmt(m.v-m.pago)}</small><div class="barra"><div style="width:${perc}%"></div></div><small>${perc}% do sonho</small><br><button class="btn btn2" onclick="pagarParcela(${o.idx})">💸 PAGUEI 1 PARCELA - ${fmt(m.v/m.parc)}</button><button class="btn btn4" onclick="conquistar(${o.idx})">🏆 BATEU A META, CONQUISTEI!</button></div>`;
+  }).join('') || '<small>Nenhuma meta ativa.</small>';
+
+  document.getElementById('listaConq').innerHTML = conq.map(o=>{
+    let m = o.m;
+    return `<div class="item" style="border:2px solid #facc15">🏆 ${m.n} - ${fmt(m.v)}<br><span class="ok">✅ CONQUISTOU EM ${m.dataConq} - NUNCA APAGA!</span><br><small>Era meta de ${m.mesOrigem}</small></div>`;
+  }).join('') || '<small>Nenhuma conquistada ainda.</small>';
+
+  if(conq.length===0){
+    document.getElementById('calendario').innerHTML = '<small>Nenhuma conquista no calendário ainda.</small>';
+  } else {
+    let porMes = {};
+    conq.forEach(o=>{
+      let chave = o.m.mesConq || 'Sem mês';
+      if(!porMes[chave]) porMes[chave] = [];
+      porMes[chave].push(o.m);
+    });
+    document.getElementById('calendario').innerHTML = Object.keys(porMes).map(mes=>{
+      let total = porMes[mes].reduce((s,x)=>s+x.v,0);
+      return `<div class="cal"><b>📅 ${mes.toUpperCase()} - ${porMes[mes].length} conquista(s) - Total: ${fmt(total)}</b><br>${porMes[mes].map(x=>`📅 ${x.dataConq} - 🏆 ${x.n} - ${fmt(x.v)} - Guardado pra sempre!`).join('<br>')}</div>`;
+    }).join('');
+  }
+}
+render();
 </script>
 </body>
 </html>
