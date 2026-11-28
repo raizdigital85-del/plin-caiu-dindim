@@ -10,6 +10,8 @@ body{background:#0a0a0a;color:#fff;text-align:center;padding:20px 15px 50px}
 .header{background:linear-gradient(135deg,#FFD700,#FFA500,#00ff88);padding:25px 15px;border-radius:18px;color:#000}
 .header h1{font-size:32px}
 .header p{font-weight:bold;margin-top:5px}
+/* FRASE NOVA - DOBRO DO TAMANHO E NEGRITO */
+.header .frase-nova{font-size:22px;font-weight:900;line-height:1.4;margin-top:10px}
 .top3{display:flex;gap:10px;max-width:420px;margin:15px auto}
 .top3 div{flex:1;padding:15px 5px;border-radius:14px}
 .verde{background:#0d2a16;border:2px solid #00ff88}
@@ -38,13 +40,17 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 .legenda span{padding:6px 10px;border-radius:20px}
 .detalhe{max-width:420px;margin:0 auto;display:flex;gap:10px;font-size:13px}
 .detalhe div{flex:1;background:#1a1a1a;padding:10px;border-radius:10px}
+/* BLOCÃO META + MENSAGEM - COLORIDO, GRADIENTE, NEGRITO */
+.blocao-meta{background:linear-gradient(135deg,#00C853 0%,#FFD700 50%,#FF6D00 100%);border-radius:20px;padding:4px;margin:0}
+.blocao-meta-interno{background:#1a1a1a;border-radius:16px;padding:18px}
+.mensagem-dia{background:rgba(255,255,255,0.95);color:#1a1a1a;border-radius:12px;padding:14px;margin-top:14px;font-size:19px;font-weight:800;line-height:1.4}
+.nome-input{margin-top:10px !important}
 </style>
 </head>
 <body>
 <div class="header">
 <h1>💰 PLIN CAIU DINDIM</h1>
-<p>Organização do vendedor de Copacabana ☀️🏖️</p>
-<p>Você vende no sol, o app conta seu dindim!</p>
+<p class="frase-nova">Seu organizador de finanças do trabalho e pessoal, com recursos que te incentivam todos os dias. Junte dinheiro, bata suas metas e conquiste seus sonhos.</p>
 </div>
 
 <div class="top3">
@@ -70,12 +76,17 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <p>Vendas hoje: <b id="qtd">0</b></p>
 </div>
 
+<!-- BLOCÃO META DO DIA + MENSAGEM DO DIA - MESMO BLOCO -->
 <div class="card">
-<p>SUA META DE HOJE</p>
+<div class="blocao-meta"><div class="blocao-meta-interno">
+<p>🎯 SUA META DE HOJE</p>
+<input type="text" id="nomeInput" class="nome-input" value="João" placeholder="Seu nome ex: João">
 <input type="number" id="metaInput" value="200" placeholder="Meta do dia ex: 200">
 <div class="meta" id="metaTxt">Meta: R$ 200,00</div>
 <div id="falta">Falta R$ 200,00 pra bater a meta!</div>
 <div style="background:#333;height:18px;border-radius:10px;margin-top:10px;overflow:hidden"><div id="barra" style="background:#00ff88;height:100%;width:0%"></div></div>
+<div class="mensagem-dia">💬 <span id="mensagemDia">Bora, João! Hoje é o dia de você arrebentar!</span></div>
+</div></div>
 </div>
 
 <div id="frase" class="frase">☀️ Bom dia, guerreiro do sol! Bora fazer a primeira venda e ouvir o PLIN!</div>
@@ -111,6 +122,21 @@ let entrou=0, saiuMat=0, saiuPes=0;
 let vendas=[];
 function fmt(v){ return 'R$ '+v.toFixed(2).replace('.',','); }
 function falar(txt){ try{ let u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=1.1; speechSynthesis.speak(u);}catch(e){} }
+// MENSAGENS DO DIA - VARIAM TODO DIA, SEMPRE COM O NOME
+const mensagensDia = [
+  "Bora, {nome}! Hoje é o dia de você arrebentar!",
+  "{nome}, hoje você vai mais longe! Foco na meta que o sonho vem!",
+  "E aí, {nome}! Hoje é dia de vitória, bora bater essa meta!",
+  "{nome}, lembra do seu sonho? É hoje que você chega mais perto dele!",
+  "Vai com tudo, {nome}! Cada venda de hoje é um passo pro seu sonho!",
+  "{nome}, você é capaz! Bora fazer hoje ser o seu melhor dia!",
+  "Acorda, {nome}! O sonho não espera, bora pra cima!"
+];
+function atualizarMensagemDia(){
+  let nome = (document.getElementById('nomeInput').value || 'João').trim() || 'João';
+  let dia = new Date().getDate() % mensagensDia.length;
+  document.getElementById('mensagemDia').innerText = mensagensDia[dia].replaceAll('{nome}', nome);
+}
 function atualizar(){
   document.getElementById('tEntrou').innerText=fmt(entrou);
   let saiu=saiuMat+saiuPes;
@@ -135,6 +161,7 @@ function atualizar(){
     html+='<div><span>'+x.hora+' - '+tag+'<br>'+x.p+'</span><b style="color:'+cor+'">'+sinal+fmt(x.v)+'</b></div>';
   });
   document.getElementById('historico').innerHTML=html;
+  atualizarMensagemDia();
 }
 function vendeu(){
   let p=document.getElementById('produto').value || 'Venda';
@@ -173,6 +200,7 @@ function saiuPessoal(){
 }
 function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;entrou=0;saiuMat=0;saiuPes=0;vendas=[]; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; atualizar(); } }
 document.getElementById('metaInput').addEventListener('input',()=>{ atualizar(); });
+document.getElementById('nomeInput').addEventListener('input',()=>{ atualizarMensagemDia(); });
 atualizar();
 </script>
 </body>
