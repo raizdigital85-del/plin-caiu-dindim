@@ -54,6 +54,11 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 .meta-aviso{color:#FFD700;font-weight:900;margin-top:8px}
 .meta-ok{color:#00ff88;font-weight:900}
 .meta-cal{background:#111;padding:15px;border-radius:12px;margin-top:12px;text-align:left;border:1px solid #FFD700}
+  /* NOVO - SUB-ABAS RECORR MENSAL/DIARIO */
+.subabas{display:flex;gap:10px;max-width:420px;margin:0 auto 15px}
+.subabas button{flex:1;padding:13px 5px;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;border:2px solid #c44dff}
+.subabas button.ativo{background:#c44dff;color:#fff}
+.subabas button.inativo{background:#1a1a1a;color:#fff}
 </style>
 </head>
 <body>
@@ -76,7 +81,18 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <div class="vermelho"><small>🔴 SAIU</small><b id="tSaiu">R$ 0,00</b></div>
 <div class="azul"><small>🔵 SOBROU</small><b id="tSobrou">R$ 0,00</b></div>
 </div>
-
+  
+<!-- NOVO - BALANCO FINAL DO MES = SALDO 2 -->
+<div class="card" style="border-left:5px solid #c44dff">
+<p>📊 BALANÇO FINAL DO MÊS - <span id="mesBalancoTxt"></span></p>
+<p style="font-size:13px;opacity:.8;margin-top:6px">Total do mês - gastos do dia a dia - parcelas pessoais. É o que sobrou de verdade!</p>
+<div style="text-align:left;font-size:15px;line-height:1.8;margin-top:10px">
+<div>🟢 Entrou no mês: <b id="bEntrouMes" style="color:#00ff88">R$ 0,00</b></div>
+<div>🟠 Gastou no dia a dia no mês: <b id="bSaiuDiaMes" style="color:#ff8800">R$ 0,00</b></div>
+<div>🟣 Recorrente mensal (aluguel, carro...): <b id="bRecMes" style="color:#c44dff">R$ 0,00</b></div>
+<div style="border-top:1px solid #333;margin-top:8px;padding-top:8px">💰 SOBROU DE VERDADE NO MÊS: <b id="bSobrouMes" style="color:#FFD700;font-size:19px">R$ 0,00</b></div>
+</div>
+</div>
 <div class="detalhe">
 <div>🧊 Material<br><b id="tMat">R$ 0,00</b></div>
 <div>👤 Pessoal / Recorr.<br><b id="tPes">R$ 0,00</b></div>
@@ -136,6 +152,12 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 
 <!-- ABA 2 - RECORRENCIA MENSAL - VOLTOU! -->
 <div id="abaRec" style="display:none">
+  <!-- NOVO - SUB-ABAS -->
+<div class="subabas">
+<button id="btnSubMensal" class="ativo" onclick="mostrarSubRec('mensal')">📅 MENSAL</button>
+<button id="btnSubDiario" class="inativo" onclick="mostrarSubRec('diario')">☀️ DIÁRIO</button>
+</div>
+<div id="subRecMensal">
 <div class="card">
 <div class="blocao-meta"><div class="blocao-meta-interno">
 <p>🔁 RECORRÊNCIA MENSAL - CONTA QUE VOLTA TODO MÊS</p>
@@ -157,7 +179,23 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 <div id="histRec"></div>
 </div>
 </div>
-
+</div> <!-- FECHA subRecMensal -->
+<!-- NOVO - SUB-ABA DIARIO -->
+<div id="subRecDiario" style="display:none">
+<div class="card">
+<div class="blocao-meta"><div class="blocao-meta-interno">
+<p>☀️ RECORRÊNCIA DIÁRIA - CONTA QUE VOLTA TODO DIA</p>
+<p style="font-size:13px;opacity:.8;margin-top:6px">Ex: lanche, ônibus, café. Cadastra uma vez e ela volta sozinha todo dia.</p>
+<input type="text" id="dNome" placeholder="Ex: Lanche, Ônibus, Café">
+<input type="number" id="dValor" placeholder="Valor todo dia - Ex: 15">
+<input type="number" id="dDia" placeholder="Começa dia quanto? Ex: 1">
+<button class="btn btn-roxo" onclick="addDiario()">➕ CADASTRAR CONTA DIÁRIA</button>
+<div id="avisoDiario" style="margin-top:10px;font-weight:900;color:#FFD700"></div>
+</div></div>
+</div>
+<div class="card"><p>📋 SUAS CONTAS DIÁRIAS</p><div id="listaDiario">Nenhuma conta diária ainda.</div></div>
+</div> <!-- FECHA subRecDiario -->
+</div> <!-- FECHA abaRec -->
 <!-- ABA METAS - CORRIGIDA: AGORA É QTD VEZES + VALOR DA PARCELA -->
 <div id="abaMetas" style="display:none">
 <div class="card">
@@ -285,7 +323,32 @@ function mostrarAba(qual){
   if(qual==='rec') renderRec();
   if(qual==='metas') renderMetas();
 }
-function mesNome(d){ return d.toLocaleString('pt-BR',{month:'long',year:'numeric'}); }
+// ===== NOVO - SUB-ABAS RECORR / DIARIO =====
+function mostrarSubRec(qual){
+document.getElementById('subRecMensal').style.display = qual==='mensal' ? 'block' : 'none';
+document.getElementById('subRecDiario').style.display = qual==='diario' ? 'block' : 'none';
+document.getElementById('btnSubMensal').className = qual==='mensal' ? 'ativo' : 'inativo';
+document.getElementById('btnSubDiario').className = qual==='diario' ? 'ativo' : 'inativo';
+if(qual==='diario') renderDiario();
+}
+let diarioDados = JSON.parse(localStorage.getItem('plin_diario')) || {contas:[], hist:[]};
+function salvarDiario(){ localStorage.setItem('plin_diario', JSON.stringify(diarioDados)); renderDiario(); }
+function addDiario(){
+let n = document.getElementById('dNome').value;
+let v = parseFloat(document.getElementById('dValor').value);
+let d = parseInt(document.getElementById('dDia').value) || 1;
+if(!n || !v){ alert('Preenche nome e valor!'); return; }
+diarioDados.contas.push({nome:n, valor:v, dia:d});
+document.getElementById('dNome').value=''; document.getElementById('dValor').value=''; document.getElementById('dDia').value='';
+document.getElementById('avisoDiario').innerText = '✅ Conta diária cadastrada!';
+salvarDiario();
+}
+function renderDiario(){
+let el = document.getElementById('listaDiario'); if(!el) return;
+if(!diarioDados.contas.length){ el.innerHTML='Nenhuma conta diária ainda.'; return; }
+el.innerHTML = diarioDados.contas.map((c,i)=>'<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #333"><span>'+c.nome+' - R$ '+c.valor.toFixed(2)+' / dia - desde dia '+c.dia+'</span><button onclick="diarioDados.contas.splice('+i+',1);salvarDiario()" style="background:#ff4444;border:none;color:#fff;border-radius:6px;padding:4px 8px">X</button></div>').join('');
+}
+  function mesNome(d){ return d.toLocaleString('pt-BR',{month:'long',year:'numeric'}); }
 function mesAtualStr(){ return mesNome(new Date()); }
 
 // ===== ABA RECORRENCIA MENSAL - VOLTOU! =====
