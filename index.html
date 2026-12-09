@@ -519,6 +519,43 @@ function conhecerGratis(){
 verificarTrial();
   renderRec();
 renderMetas();
+  // SALVAR DIA + CADASTRO
+function salvarDia(){
+  localStorage.setItem('plin_dia', JSON.stringify({
+    data:new Date().toLocaleDateString('pt-BR'),
+    total, qtd, entrou, saiuMat, saiuPes, vendas,
+    nome:document.getElementById('nomeInput').value,
+    meta:document.getElementById('metaInput').value
+  }));
+}
+function salvarCadastro(){
+  let n=document.getElementById('cadNome').value;
+  let e=document.getElementById('cadEmail').value;
+  let w=document.getElementById('cadWhats').value;
+  if(!n||!e){ alert('Preenche nome e e-mail!'); return; }
+  localStorage.setItem('plin_cadastro', JSON.stringify({nome:n,email:e,whats:w}));
+  document.getElementById('avisoCad').innerText='✅ Salvo, '+n+'!';
+  document.getElementById('nomeInput').value=n;
+  atualizar();
+}
+// CARREGAR QUANDO ABRE
+let diaSalvo=JSON.parse(localStorage.getItem('plin_dia')||'null');
+if(diaSalvo && diaSalvo.data===new Date().toLocaleDateString('pt-BR')){
+  total=diaSalvo.total||0; qtd=diaSalvo.qtd||0; entrou=diaSalvo.entrou||0;
+  saiuMat=diaSalvo.saiuMat||0; saiuPes=diaSalvo.saiuPes||0; vendas=diaSalvo.vendas||[];
+  document.getElementById('nomeInput').value=diaSalvo.nome||'João';
+  document.getElementById('metaInput').value=diaSalvo.meta||200;
+}
+let cadSalvo=JSON.parse(localStorage.getItem('plin_cadastro')||'null');
+if(cadSalvo){
+  document.getElementById('cadNome').value=cadSalvo.nome;
+  document.getElementById('cadEmail').value=cadSalvo.email;
+  document.getElementById('cadWhats').value=cadSalvo.whats||'';
+  document.getElementById('nomeInput').value=cadSalvo.nome;
+}
+atualizar();
+  let atualizarOriginal = atualizar;
+atualizar = function(){ atualizarOriginal(); salvarDia(); }
 </script>
 </body>
 </html>
