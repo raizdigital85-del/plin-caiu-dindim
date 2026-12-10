@@ -299,14 +299,21 @@ function vendeu(){
   if(!v){ alert('Coloca o valor, amigo!'); return; }
   total+=v; qtd++; entrou+=v;
   vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E'});
-      // --- SOM PLIN PLIN + VOZ DA VENDA (à prova de erro) ---
+        // --- SOM FINAL: VENDA OU META ---
   try{
-    let metaAtual = 0;
-    try{ metaAtual = parseFloat(document.getElementById('meta')?.value) || 0; }catch(e){}
-    if(typeof meta !== 'undefined' && meta) metaAtual = meta;
-    if(metaAtual && total >= metaAtual + 200){
+    let metaAtual = 300;
+    try{
+      const ids = ['meta','metaDia','metaDiaria','metaInput','inputMeta','metaDoDia','metaValor'];
+      for(const id of ids){
+        const el = document.getElementById(id);
+        if(el && parseFloat(String(el.value).replace(',','.')) > 0){ metaAtual = parseFloat(String(el.value).replace(',','.')); break; }
+      }
+      if(typeof meta !== 'undefined' && parseFloat(meta) > 0) metaAtual = parseFloat(meta);
+      if(typeof metaDia !== 'undefined' && parseFloat(metaDia) > 0) metaAtual = parseFloat(metaDia);
+    }catch(e){}
+    if(total >= metaAtual + 200){
       tocarMeta('meta2');
-    } else if(metaAtual && total >= metaAtual){
+    } else if(total >= metaAtual){
       tocarMeta('meta1');
     } else {
       tocarVenda(qtd);
