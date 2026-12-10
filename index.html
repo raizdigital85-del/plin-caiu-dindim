@@ -169,6 +169,7 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 
 <div class="hist" id="historico"><b>📋 TUDO DE HOJE</b><div><span>Nenhum movimento ainda</span></div></div>
 </div>
+  <div class="hist" id="histDias"><b>📅 HISTÓRICO - DIAS ANTERIORES</b><div><span>Nenhum dia guardado ainda</span></div></div>
 
 <!-- ABA 2 - RECORRENCIA MENSAL - VOLTOU! -->
 <div id="abaRec" style="display:none">
@@ -554,6 +555,31 @@ if(cadSalvo){
   document.getElementById('nomeInput').value=cadSalvo.nome;
 }
 atualizar();
+ // ===== HISTORICO DIAS =====
+let histDias = JSON.parse(localStorage.getItem('plin_historico')||'[]');
+function renderHistorico(){
+  let el=document.getElementById('histDias'); if(!el) return;
+  if(!histDias.length){ el.innerHTML='<b>📅 HISTÓRICO - DIAS ANTERIORES</b><div><span>Nenhum dia guardado ainda</span></div>'; return; }
+  el.innerHTML='<b>📅 HISTÓRICO - DIAS ANTERIORES</b>' + histDias.map(h=>'<div><span>📅 '+h.data+' - '+h.qtd+' vendas</span><b style="color:#00ff88">+ '+h.entrou.toFixed(2).replace(".",",")+' | Sobrou '+ (h.entrou-h.saiuMat-h.saiuPes).toFixed(2).replace(".",",") +'</b></div>').join('');
+}
+function arquivarDia(d){
+  if(!d || !d.data) return;
+  if(histDias.find(x=>x.data===d.data)) return;
+  histDias.unshift({data:d.data,qtd:d.qtd||0,entrou:d.entrou||0,saiuMat:d.saiuMat||0,saiuPes:d.saiuPes||0});
+  if(histDias.length>60) histDias=histDias.slice(0,60);
+  localStorage.setItem('plin_historico', JSON.stringify(histDias));
+}
+if(diaSalvo && diaSalvo.data !== new Date().toLocaleDateString('pt-BR')){
+  arquivarDia(diaSalvo);
+}
+let zerarOriginal = zerar;
+zerar = function(){
+  let hoje={data:new Date().toLocaleDateString('pt-BR'),qtd,entrou,saiuMat,saiuPes};
+  arquivarDia(hoje);
+  zerarOriginal();
+  renderHistorico();
+}
+renderHistorico();
   let atualizarOriginal = atualizar;
 atualizar = function(){ atualizarOriginal(); salvarDia(); }
 </script>
