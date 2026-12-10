@@ -169,6 +169,12 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 
 <div class="hist" id="historico"><b>📋 TUDO DE HOJE</b><div><span>Nenhum movimento ainda</span></div></div>
 </div>
+  <div style="display:flex;gap:8px;margin-bottom:10px;">
+  <button onclick="filtrarHistorico('hoje')" id="btnHoje" style="flex:1;padding:10px;background:#FFD700;color:black;font-weight:bold;border-radius:10px;border:none;">HOJE</button>
+  <button onclick="filtrarHistorico('7dias')" id="btn7dias" style="flex:1;padding:10px;background:#333;color:white;font-weight:bold;border-radius:10px;border:none;">7 DIAS</button>
+  <button onclick="filtrarHistorico('30dias')" id="btn30dias" style="flex:1;padding:10px;background:#333;color:white;font-weight:bold;border-radius:10px;border:none;">30 DIAS</button>
+</div>
+<div id="listaHistorico"></div>
   <div class="hist" id="histDias"><b>📅 HISTÓRICO - DIAS ANTERIORES</b><div><span>Nenhum dia guardado ainda</span></div></div>
 
 <!-- ABA 2 - RECORRENCIA MENSAL - VOLTOU! -->
@@ -347,7 +353,42 @@ function saiuPessoal(){
   document.getElementById('pesValor').value=''; document.getElementById('pesDesc').value='';
   atualizar();
 }
-function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;entrou=0;saiuMat=0;saiuPes=0;vendas=[]; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; atualizar(); } }
+function filtrarHistorico(tipo){
+  let dados = JSON.parse(localStorage.getItem('plin_diario') || '{"contas":[],"hist":[]}');
+  let hist = dados.hist || [];
+  let hoje = new Date(); hoje.setHours(0,0,0,0);
+  document.getElementById('btnHoje').style.background = tipo=='hoje' ? '#FFD700' : '#333';
+  document.getElementById('btnHoje').style.color = tipo=='hoje' ? 'black' : 'white';
+  document.getElementById('btn7dias').style.background = tipo=='7dias' ? '#FFD700' : '#333';
+  document.getElementById('btn7dias').style.color = tipo=='7dias' ? 'black' : 'white';
+  document.getElementById('btn30dias').style.background = tipo=='30dias' ? '#FFD700' : '#333';
+  document.getElementById('btn30dias').style.color = tipo=='30dias' ? 'black' : 'white';
+  let filtrado = hist.filter(h => {
+    let dataStr = h.data || h.dia || '';
+    let d = new Date(String(dataStr).split('/').reverse().join('-'));
+    if(isNaN(d)) return true;
+    let diff = Math.round((hoje - d) / (1000*60*60*24));
+    if(tipo=='hoje') return diff == 0;
+    if(tipo=='7dias') return diff < 7;
+    if(tipo=='30dias') return diff < 30;
+    return true;
+  });
+  let html = '';
+  if(filtrado.length == 0) html = '<p style="text-align:center;color:#888;">Nenhuma venda nesse período</p>';
+  filtrado.forEach(h => {
+    let total = h.total || h.valor || 0;
+    let qtd = h.qtd || 0;
+    let sobrou = h.sobrou || h.saldo || total;
+    let lista = h.lista || h.vendas || h.detalhes || [];
+    let detalheHtml = lista.map(v => `• ${v.hora || ''} - R$ ${v.valor || v}`).join('<br>') || 'Dia antigo sem detalhe das vendas';
+    html += `<div onclick="this.querySelector('.detalhe').style.display = this.querySelector('.detalhe').style.display=='none' ? 'block' : 'none'" style="background:#1a1a1a;padding:12px;border-radius:10px;margin-bottom:8px;cursor:pointer;">
+      <b>${h.data || h.dia}</b> - ${qtd} vendas - + R$ ${total} - Sobrou R$ ${sobrou} <span style="float:right;">▼</span>
+      <div class="detalhe" style="display:none;margin-top:8px;font-size:13px;color:#ccc;">${detalheHtml}</div>
+    </div>`;
+  });
+  document.getElementById('listaHistorico').innerHTML = html;
+}
+  function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;entrou=0;saiuMat=0;saiuPes=0;vendas=[]; document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; atualizar(); } }
 document.getElementById('metaInput').addEventListener('input',()=>{ atualizar(); });
 document.getElementById('nomeInput').addEventListener('input',()=>{ atualizarMensagemDia(); });
 atualizar();
