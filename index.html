@@ -299,14 +299,19 @@ function vendeu(){
   if(!v){ alert('Coloca o valor, amigo!'); return; }
   total+=v; qtd++; entrou+=v;
   vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E'});
-    // --- SOM PLIN PLIN + VOZ DA VENDA ---
-  if(total >= meta + 200){
-    tocarMeta('meta2');
-  } else if(total >= meta){
-    tocarMeta('meta1');
-  } else {
-    tocarVenda(qtd);
-  }
+      // --- SOM PLIN PLIN + VOZ DA VENDA (à prova de erro) ---
+  try{
+    let metaAtual = 0;
+    try{ metaAtual = parseFloat(document.getElementById('meta')?.value) || 0; }catch(e){}
+    if(typeof meta !== 'undefined' && meta) metaAtual = meta;
+    if(metaAtual && total >= metaAtual + 200){
+      tocarMeta('meta2');
+    } else if(metaAtual && total >= metaAtual){
+      tocarMeta('meta1');
+    } else {
+      tocarVenda(qtd);
+    }
+  }catch(e){ console.log('som falhou', e); }
   document.getElementById('frase').innerText='🎉 PLIN! CAIU DINDIM! + '+fmt(v);
   
   document.getElementById('valor').value=''; document.getElementById('produto').value='';
