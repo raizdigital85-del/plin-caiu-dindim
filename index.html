@@ -299,9 +299,16 @@ function vendeu(){
   if(!v){ alert('Coloca o valor, amigo!'); return; }
   total+=v; qtd++; entrou+=v;
   vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E'});
+    // --- SOM PLIN PLIN + VOZ DA VENDA ---
+  if(total >= meta + 200){
+    tocarMeta('meta2');
+  } else if(total >= meta){
+    tocarMeta('meta1');
+  } else {
+    tocarVenda(qtd);
+  }
   document.getElementById('frase').innerText='🎉 PLIN! CAIU DINDIM! + '+fmt(v);
-  falar('Plin! Caiu dindim! Entrou '+v+' reais');
-  try{ let a=new Audio('https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg'); a.play(); }catch(e){}
+  
   document.getElementById('valor').value=''; document.getElementById('produto').value='';
   atualizar();
 }
@@ -582,6 +589,31 @@ zerar = function(){
 renderHistorico();
   let atualizarOriginal = atualizar;
 atualizar = function(){ atualizarOriginal(); salvarDia(); }
+</script>
+<script>
+function tocarPlinPlin() {
+  // 1º PLIN
+  new Audio('plin.mp3').play();
+  // 2º PLIN 350ms depois
+  setTimeout(() => {
+    new Audio('plin.mp3').play();
+  }, 350);
+}
+
+function tocarVenda(numero) {
+  tocarPlinPlin();
+  // Tua voz 800ms depois do plin plin
+  setTimeout(() => {
+    new Audio('venda' + numero + '.mp3').play();
+  }, 800);
+}
+
+function tocarMeta(tipo) {
+  tocarPlinPlin();
+  setTimeout(() => {
+    new Audio(tipo + '.mp3').play();
+  }, 800);
+}
 </script>
 </body>
 </html>
