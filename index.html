@@ -306,7 +306,13 @@ checarTeste();
 </div>
 
 <script>
-let total=0, qtd=0;
+let savedDia=JSON.parse(localStorage.getItem('plin_dia')||'null');
+let hojeStr=new Date().toLocaleDateString('pt-BR');
+if(savedDia&&savedDia.data!==hojeStr){savedDia=null;}
+let total=savedDia?savedDia.total:0,qtd=savedDia?savedDia.qtd:0;
+let entrou=savedDia?savedDia.entrou:0,saiuMat=savedDia?savedDia.saiuMat:0,saiuPes=savedDia?savedDia.saiuPes:0;
+let vendas=savedDia?savedDia.vendas:[];
+    let total=0, qtd=0;
 let entrou=0, saiuMat=0, saiuPes=0;
 let vendas=[];
 function fmt(v){ return 'R$ '+v.toFixed(2).replace('.',','); }
