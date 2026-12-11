@@ -341,6 +341,12 @@ function salvarPerfil(){
   document.getElementById('tPes').innerText=fmt(saiuPes);
   document.getElementById('total').innerText=fmt(total);
   document.getElementById('qtd').innerText=qtd;
+        document.getElementById('total').innerText=fmt(entrou);
+document.getElementById('totalSemana').innerText=fmt(entrou);
+document.getElementById('bEntrouMes').innerText=fmt(entrou);
+document.getElementById('bSaidaDiaMes').innerText=fmt(saiu);
+document.getElementById('bSobrouMes').innerText=fmt(entrou-saiu);
+document.getElementById('mesBalancoTxt').innerText=new Date().toLocaleString('pt-BR',{month:'long'});
   let meta=parseFloat(document.getElementById('metaInput').value)||200;
   document.getElementById('metaTxt').innerText='Meta: '+fmt(meta);
   let falta=meta-total;
