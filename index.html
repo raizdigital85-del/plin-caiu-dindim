@@ -101,6 +101,7 @@ function salvarCadastro(){
   let fone = document.getElementById('cadFone').value.trim();
   if(!nome || !email){ alert('Preenche nome e e-mail!'); return; }
   localStorage.setItem('plin_user', JSON.stringify({nome, email, fone, inicio: new Date().toISOString()}));
+    document.getElementById('nomeInput').value = nome;
   document.getElementById('telaCadastro').style.display = 'none';
   checarTeste();
 }
@@ -186,7 +187,8 @@ checarTeste();
 <div class="blocao-meta"><div class="blocao-meta-interno">
 <p>🎯 SUA META DE HOJE</p>
 <input type="text" id="nomeInput" class="nome-input" value="João" placeholder="Seu nome ex: João">
-<input type="number" id="metaInput" value="200" placeholder="Meta do dia ex: 200">
+    <input type="number" id="metaInput" value="200" placeholder="Meta do dia ex: 200">
+<button class="btn btn-verde" style="padding:14px;font-size:16px" onclick="salvarPerfil()">✅ SALVAR MEU PERFIL</button>
 <div class="meta" id="metaTxt">Meta: R$ 200,00</div>
 <div id="falta">Falta R$ 200,00 pra bater a meta!</div>
 <div style="background:#333;height:18px;border-radius:10px;margin-top:10px;overflow:hidden"><div id="barra" style="background:#00ff88;height:100%;width:0%"></div></div>
@@ -326,7 +328,14 @@ function atualizarMensagemDia(){
   let dia = new Date().getDate() % mensagensDia.length;
   document.getElementById('mensagemDia').innerText = mensagensDia[dia].replaceAll('{nome}', nome);
 }
-function atualizar(){
+function salvarPerfil(){
+  let n = document.getElementById('nomeInput').value || 'João';
+  let m = document.getElementById('metaInput').value || 200;
+  localStorage.setItem('plin_perfil', JSON.stringify({nome:n, meta:m}));
+  alert('Perfil salvo! Bem-vindo, '+n+'!');
+  atualizar();
+}
+    function atualizar(){
   document.getElementById('tEntrou').innerText=fmt(entrou);
   let saiu=saiuMat+saiuPes;
   document.getElementById('tSaiu').innerText=fmt(saiu);
@@ -643,7 +652,7 @@ function salvarDia(){
   }));
 }
 
-}
+
 // CARREGAR QUANDO ABRE
 let diaSalvo=JSON.parse(localStorage.getItem('plin_dia')||'null');
 if(diaSalvo && diaSalvo.data===new Date().toLocaleDateString('pt-BR')){
