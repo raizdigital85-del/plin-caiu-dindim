@@ -156,32 +156,28 @@ checarTeste();
 <div class="azul"><small>🔵 SOBROU</small><b id="tSobrou">R$ 0,00</b></div>
 </div>
   
-<!-- NOVO - BALANCO FINAL DO MES = SALDO 2 -->
-<div class="card" style="border-left:5px solid #c44dff">
-<p>📊 BALANÇO FINAL DO MÊS - <span id="mesBalancoTxt"></span></p>
-<p style="font-size:13px;opacity:.8;margin-top:6px">Total do mês - gastos do dia a dia - parcelas pessoais. É o que sobrou de verdade!</p>
-<div style="text-align:left;font-size:15px;line-height:1.8;margin-top:10px">
-<div>🟢 Entrou no mês: <b id="bEntrouMes" style="color:#00ff88">R$ 0,00</b></div>
-<div>🟠 Gastou no dia a dia no mês: <b id="bSaiuDiaMes" style="color:#ff8800">R$ 0,00</b></div>
-<div>🟣 Recorrente mensal (aluguel, carro...): <b id="bRecMes" style="color:#c44dff">R$ 0,00</b></div>
-<div style="border-top:1px solid #333;margin-top:8px;padding-top:8px">💰 SOBROU DE VERDADE NO MÊS: <b id="bSobrouMes" style="color:#FFD700;font-size:19px">R$ 0,00</b></div>
-</div>
-</div>
-<div class="detalhe">
-<div>🧊 Material<br><b id="tMat">R$ 0,00</b></div>
-<div>👤 Pessoal / Recorr.<br><b id="tPes">R$ 0,00</b></div>
-</div>
+<div style="display:flex;flex-direction:column;gap:12px;">
 
-<div class="legenda">
-<span style="background:#00aa55">🟢 ENTROU = Dinheiro que chegou</span>
-<span style="background:#ff8800;color:#000">🟠 MATERIAL = Gelo, sacola, mercadoria</span>
-<span style="background:#c44dff">🟣 PESSOAL = Lanche, ônibus, conta do mês</span>
-</div>
+  <div style="background:linear-gradient(135deg,#00C853,#00E676);padding:16px;border-radius:16px;color:white;">
+    <div style="font-size:12px;letter-spacing:1.5px;font-weight:700;">📅 HOJE</div>
+    <div style="font-size:28px;font-weight:800;" id="total">R$ 0,00</div>
+    <div style="font-size:13px;">Vendas hoje: <b id="qtd">0</b></div>
+  </div>
 
-<div class="card">
-<p>HOJE VOCÊ JÁ FEZ DE VENDA</p>
-<div class="big" id="total">R$ 0,00</div>
-<p>Vendas hoje: <b id="qtd">0</b></p>
+  <div style="background:white;padding:16px;border-radius:16px;border-left:5px solid #FF9800;box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+    <div style="font-size:12px;letter-spacing:1.5px;color:#FF9800;font-weight:700;">📆 ESSA SEMANA</div>
+    <div style="font-size:26px;font-weight:800;color:#222;" id="totalSemana">R$ 0,00</div>
+    <div style="font-size:13px;color:#777;">Últimos 7 dias</div>
+  </div>
+
+  <div style="background:#1A1A2E;padding:16px;border-radius:16px;color:white;">
+    <div style="font-size:12px;letter-spacing:1.5px;color:#FFD700;font-weight:700;">💰 BALANÇO FINAL DO MÊS - <span id="mesBalancoTxt"></span></div>
+    <div style="font-size:13px;margin-top:8px;">🟢 Entrou no mês: <b id="bEntrouMes" style="color:#00ff88;">R$ 0,00</b></div>
+    <div style="font-size:13px;">🟠 Gastou no dia a dia: <b id="bSaidaDiaMes" style="color:#ff8800;">R$ 0,00</b></div>
+    <div style="font-size:13px;">🟣 Recorrente mensal: <b id="bRecMes" style="color:#c44dff;">R$ 0,00</b></div>
+    <div style="font-size:14px;margin-top:8px;border-top:1px solid #333;padding-top:8px;">💰 SOBROU DE VERDADE: <b id="bSobrouMes" style="color:#FFD700;">R$ 0,00</b></div>
+  </div>
+
 </div>
 
 <div class="card">
