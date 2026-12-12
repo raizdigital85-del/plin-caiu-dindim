@@ -335,6 +335,82 @@ async function checarTeste(){
 <div class="card">
 <p>🔥 METAS A CONQUISTAR</p>
 <div id="listaMetas"></div>
+<!-- COFRINHO DO PLIM-PLIM -->
+<div style="background:linear-gradient(135deg,#FFD700,#FFA500);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 4px 15px rgba(0,0,0,.15)">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:36px">🐷</span>
+    <div>
+      <div style="font-size:20px;font-weight:900;color:#4A2C00">Cofrinho do Plim-Plim</div>
+      <div style="font-size:12px;color:#6B4400">Cada Plim é um dindim guardado!</div>
+    </div>
+  </div>
+
+  <input id="cofrinhoNome" placeholder="Ex: Viagem depois do Natal 🎄" style="width:100%;padding:12px;border:none;border-radius:12px;margin-top:12px;font-size:15px">
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <input id="cofrinhoMeta" type="number" placeholder="Quero juntar R$" style="flex:1;padding:12px;border:none;border-radius:12px;font-size:15px">
+    <input id="cofrinhoData" type="date" style="flex:1;padding:12px;border:none;border-radius:12px;font-size:15px">
+  </div>
+  <button onclick="criarCofrinho()" style="width:100%;margin-top:10px;padding:13px;border:none;border-radius:12px;background:#4A2C00;color:#FFD700;font-weight:900;font-size:16px">🐷 CRIAR MEU COFRINHO</button>
+
+  <div id="listaCofrinhos" style="margin-top:12px"></div>
+</div>
+
+<script>
+function criarCofrinho(){
+  const nome = document.getElementById('cofrinhoNome').value.trim();
+  const meta = parseFloat(document.getElementById('cofrinhoMeta').value);
+  const data = document.getElementById('cofrinhoData').value;
+  if(!nome || !meta || !data) return alert('Preenche nome, valor e data, amigo!');
+  const lista = JSON.parse(localStorage.getItem('plin_cofrinhos')||'[]');
+  lista.push({nome, meta, data, guardado:0, id: Date.now()});
+  localStorage.setItem('plin_cofrinhos', JSON.stringify(lista));
+  document.getElementById('cofrinhoNome').value='';
+  document.getElementById('cofrinhoMeta').value='';
+  document.getElementById('cofrinhoData').value='';
+  renderCofrinhos();
+}
+function renderCofrinhos(){
+  const el = document.getElementById('listaCofrinhos');
+  if(!el) return;
+  const lista = JSON.parse(localStorage.getItem('plin_cofrinhos')||'[]');
+  if(!lista.length){ el.innerHTML=''; return; }
+  el.innerHTML = lista.map(c=>{
+    const falta = Math.max(0, c.meta - c.guardado);
+    const pct = Math.min(100, Math.round(c.guardado/c.meta*100));
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    const fim = new Date(c.data+'T00:00:00');
+    const dias = Math.max(0, Math.ceil((fim-hoje)/86400000));
+    const porDia = dias>0 ? (falta/dias).toFixed(2) : falta.toFixed(2);
+    return `<div style="background:#fff;border-radius:14px;padding:12px;margin-top:10px">
+      <div style="display:flex;justify-content:space-between"><b>🐷 ${c.nome}</b><b style="color:#B8860B">${pct}%</b></div>
+      <div style="font-size:12px;color:#666">Meta: R$ ${c.meta.toFixed(2)} • Até: ${new Date(c.data+'T00:00:00').toLocaleDateString('pt-BR')}</div>
+      <div style="background:#FFEFC2;height:14px;border-radius:99px;margin:8px 0;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#FFD700,#FF8C00)"></div></div>
+      <div style="font-size:13px">Guardado: <b style="color:green">R$ ${c.guardado.toFixed(2)}</b> • Falta: <b style="color:red">R$ ${falta.toFixed(2)}</b></div>
+      <div style="font-size:13px">⏳ Faltam <b>${dias} dias</b> • Guarde <b>R$ ${porDia}/dia</b> pra conseguir!</div>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button onclick="guardarCofrinho(${c.id})" style="flex:1;padding:10px;border:none;border-radius:10px;background:#FFD700;font-weight:800">+ PLIM! GUARDAR</button>
+        <button onclick="excluirCofrinho(${c.id})" style="padding:10px;border:none;border-radius:10px;background:#eee">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function guardarCofrinho(id){
+  const v = parseFloat(prompt('Quanto tu guardou agora? Ex: 200'));
+  if(!v || v<=0) return;
+  const lista = JSON.parse(localStorage.getItem('plin_cofrinhos')||'[]');
+  const c = lista.find(x=>x.id===id);
+  if(c){ c.guardado += v; localStorage.setItem('plin_cofrinhos', JSON.stringify(lista)); renderCofrinhos(); alert('Plim! Caiu dindim no cofrinho! 🐷💰'); }
+}
+function excluirCofrinho(id){
+  if(!confirm('Quebrar esse cofrinho?')) return;
+  let lista = JSON.parse(localStorage.getItem('plin_cofrinhos')||'[]');
+  lista = lista.filter(x=>x.id!==id);
+  localStorage.setItem('plin_cofrinhos', JSON.stringify(lista));
+  renderCofrinhos();
+}
+document.addEventListener('DOMContentLoaded', renderCofrinhos);
+setTimeout(renderCofrinhos, 500);
+</script>
 </div>
 <p>🏆 METAS CONQUISTADAS NESTE MÊS</p>
 <div id="listaConq"></div>
