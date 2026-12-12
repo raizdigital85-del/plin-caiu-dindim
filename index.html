@@ -98,30 +98,69 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 
 <div id="bannerTeste" style="display:none;text-align:center;background:#FFD700;color:black;font-weight:bold;padding:8px;border-radius:10px;margin:8px 0;font-size:13px;"></div>
 
-<script>
-function salvarCadastro(){
- let nome=document.getElementById('cadNome').value.trim();
- let email=document.getElementById('cadEmail').value.trim();
- let fone=document.getElementById('cadFone').value.trim();
- if(!nome||!email){alert('Preenche nome e email');return;}
- localStorage.setItem('plin_user',JSON.stringify({nome:nome,email:email,fone:fone,inicio:new Date().toISOString()}));
- document.getElementById('nomeInput').value=nome;
- document.getElementById('telaCadastro').style.display='none';
- checarTeste();
+const SUPABASE_URL = 'https://ueeowjpktxmgdibpdtnp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2';
+
+async function salvarCadastro(){
+  let nome = document.getElementById('cadNome').value.trim();
+  let email = document.getElementById('cadEmail').value.trim().toLowerCase();
+  let fone = document.getElementById('cadFone').value.trim();
+  if(!nome || !email){ alert('Preenche nome e email'); return; }
+
+  // Pergunta pro Supabase: esse email já existe?
+  let r = await fetch(SUPABASE_URL + '/rest/v1/plin_users?email=eq.' + encodeURIComponent(email), {
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+  });
+  let dados = await r.json();
+
+  let user;
+  if(dados.length > 0){
+    // JÁ EXISTE - usa a data antiga, NÃO ganha 15 dias de novo
+    user = dados[0];
+    alert('Bem-vindo de volta, ' + user.nome + '! Seu teste continua de onde parou.');
+  } else {
+    // NOVO - cria e começa os 15 dias agora
+    let r2 = await fetch(SUPABASE_URL + '/rest/v1/plin_users', {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+      body: JSON.stringify({ nome: nome, email: email, fone: fone })
+    });
+    let novo = await r2.json();
+    user = novo[0];
+  }
+
+  localStorage.setItem('plin_user', JSON.stringify({ nome: user.nome, email: user.email, fone: user.fone, inicio: user.inicio }));
+  document.getElementById('nomeInput').value = user.nome;
+  document.getElementById('telaCadastro').style.display = 'none';
+  checarTeste();
 }
-function checarTeste(){
- let user=JSON.parse(localStorage.getItem('plin_user')||'null');
- if(!user){document.getElementById('telaCadastro').style.display='flex';return;}
- let inicio=new Date(user.inicio);
- let hoje=new Date();
- let diasUsados=Math.floor((hoje-inicio)/86400000);
- let diasRestantes=15-diasUsados;
- if(diasRestantes<=0){document.getElementById('telaPlanos').style.display='flex';return;}
- let banner=document.getElementById('bannerTeste');
- banner.style.display='block';
- if(diasUsados==0) banner.innerHTML=`Olá, ${user.nome}! Hoje é seu primeiro dia de teste. Faltam ${diasRestantes} dias.`;
- else banner.innerHTML=`Olá, bem-vindo de volta ${user.nome}! Faltam ${diasRestantes} dias de teste.`;
- document.getElementById('nomeInput').value=user.nome;
+
+async function checarTeste(){
+  let salvo = JSON.parse(localStorage.getItem('plin_user') || 'null');
+  if(!salvo){ document.getElementById('telaCadastro').style.display = 'flex'; return; }
+
+  // SEMPRE confere no servidor, não só no celular
+  let r = await fetch(SUPABASE_URL + '/rest/v1/plin_users?email=eq.' + encodeURIComponent(salvo.email), {
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+  });
+  let dados = await r.json();
+  if(!dados.length){ document.getElementById('telaCadastro').style.display = 'flex'; return; }
+
+  let user = dados[0];
+  if(user.plano && user.plano !== 'trial'){
+    document.getElementById('telaCadastro').style.display = 'none';
+    document.getElementById('telaPlanos').style.display = 'none';
+    return; // PAGOU, libera tudo
+  }
+
+  let diasUsados = Math.floor((new Date() - new Date(user.inicio)) / 86400000);
+  let restantes = 15 - diasUsados;
+  if(restantes <= 0){ document.getElementById('telaPlanos').style.display = 'flex'; return; }
+
+  let banner = document.getElementById('bannerTeste');
+  banner.style.display = 'block';
+  banner.innerHTML = 'Olá, ' + user.nome + '! Faltam ' + restantes + ' dias de teste.';
+  document.getElementById('nomeInput').value = user.nome;
 }
 
 </script>
