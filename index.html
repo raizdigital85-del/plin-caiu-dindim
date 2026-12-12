@@ -348,7 +348,7 @@ document.getElementById('bEntrouMes').innerText=fmt(entrou);
 document.getElementById('bSaidaDiaMes').innerText=fmt(saiu);
 document.getElementById('bSobrouMes').innerText=fmt(entrou-saiu);
 document.getElementById('mesBalancoTxt').innerText=new Date().toLocaleString('pt-BR',{month:'long'});
-        localStorage.setItem('plin_dia',JSON.stringify({data:hojeStr,[STRIPPED]
+    localStorage.setItem('plin_dia',JSON.stringify({data:hojeStr,total,qtd,entrou,saiuMat,saiuPes,vendas,nome:document.getElementById('nomeInput').value,meta:document.getElementById('metaInput').value}));
   let meta=parseFloat(document.getElementById('metaInput').value)||200;
   document.getElementById('metaTxt').innerText='Meta: '+fmt(meta);
   let falta=meta-total;
