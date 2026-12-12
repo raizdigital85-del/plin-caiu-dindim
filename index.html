@@ -310,9 +310,7 @@ if(savedDia&&savedDia.data!==hojeStr){savedDia=null;}
 let total=savedDia?savedDia.total:0,qtd=savedDia?savedDia.qtd:0;
 let entrou=savedDia?savedDia.entrou:0,saiuMat=savedDia?savedDia.saiuMat:0,saiuPes=savedDia?savedDia.saiuPes:0;
 let vendas=savedDia?savedDia.vendas:[];
-    let total=0, qtd=0;
-let entrou=0, saiuMat=0, saiuPes=0;
-let vendas=[];
+
 function fmt(v){ return 'R$ '+v.toFixed(2).replace('.',','); }
 function falar(txt){ try{ let u=new SpeechSynthesisUtterance(txt); u.lang='pt-BR'; u.rate=1.1; speechSynthesis.speak(u);}catch(e){} }
 const mensagensDia = [
@@ -341,8 +339,7 @@ function salvarPerfil(){
   let saiu=saiuMat+saiuPes;
   document.getElementById('tSaiu').innerText=fmt(saiu);
   document.getElementById('tSobrou').innerText=fmt(entrou-saiu);
-  document.getElementById('tMat').innerText=fmt(saiuMat);
-  document.getElementById('tPes').innerText=fmt(saiuPes);
+  
   document.getElementById('total').innerText=fmt(total);
   document.getElementById('qtd').innerText=qtd;
         document.getElementById('total').innerText=fmt(entrou);
@@ -698,6 +695,13 @@ zerar = function(){
 renderHistorico();
   let atualizarOriginal = atualizar;
 atualizar = function(){ atualizarOriginal(); salvarDia(); }
+    let perfilSalvo = JSON.parse(localStorage.getItem('plin_perfil')||'null');
+if(perfilSalvo){
+  document.getElementById('nomeInput').value = perfilSalvo.nome || 'João';
+  document.getElementById('metaInput').value = perfilSalvo.meta || 200;
+}
+checarTeste();
+atualizar();
 </script>
 <script>
 function tocarPlinPlin() {
