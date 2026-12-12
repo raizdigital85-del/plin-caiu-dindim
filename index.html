@@ -574,8 +574,8 @@ function filtrarHistorico(tipo){
   });
   document.getElementById('listaHistorico').innerHTML = html;
 }
-  function zerar(){ if(confirm('Zerar o dia?')){ total=0;qtd=0;entrou=0;saiuMat=0;saiuPes=0;vendas=[];let d = JSON.parse(localStorage.getItem('plin_diario')||'{"contas":[],"hist":[]}'); d.hist = d.hist.filter(h=>h.data !== new Date().toISOString().slice(0,10)); localStorage.setItem('plin_diario', JSON.stringify(d)); diarioDados=d; renderDiario(); document.getElementById('frase').innerText='☀️ Dia zerado! Bora fazer a primeira venda!'; atualizar(); } }
-document.getElementById('metaInput').addEventListener('input',()=>{ atualizar(); });
+function zerar(){ if(confirm('Zerar o dia?')){ total=0; qtd=0; entrou=0; saiuMenos=0; vendas=[]; let d = JSON.parse(localStorage.getItem('plin_diario')||'{"contas":[],"hist":[]}'); d.hist = []; localStorage.setItem('plin_diario', JSON.stringify(d)); diarioDados=d; renderDiario(); document.getElementById('frase').textContent=''; document.getElementById('frase').classList.remove('show'); atualizar(); } }
+    document.getElementById('metaInput').addEventListener('input',()=>{ atualizar(); });
 document.getElementById('nomeInput').addEventListener('input',()=>{ atualizarMensagemDia(); });
 
 // ===== ABAS - AGORA COM 3 ABAS =====
