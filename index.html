@@ -327,12 +327,12 @@ const mensagensDia = [
   "Acorda, {nome}! O sonho não espera, bora pra cima!"
 ];
 function atualizarMensagemDia(){
-  let nome = (document.getElementById('nomeInput').value || 'João').trim() || 'João';
+  let nome = (document.getElementById('nomeInput').value || 'voçê').trim() || 'voçê';
   let dia = new Date().getDate() % mensagensDia.length;
   document.getElementById('mensagemDia').innerText = mensagensDia[dia].replaceAll('{nome}', nome);
 }
 function salvarPerfil(){
-  let n = document.getElementById('nomeInput').value || 'João';
+  let n = document.getElementById('nomeInput').value || 'voçê';
   let m = document.getElementById('metaInput').value || 200;
   localStorage.setItem('plin_perfil', JSON.stringify({nome:n, meta:m}));
   alert('Perfil salvo! Bem-vindo, '+n+'!');
