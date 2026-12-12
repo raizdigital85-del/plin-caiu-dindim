@@ -96,6 +96,30 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 
 <script>
 function salvarCadastro(){
+ let nome=document.getElementById('cadNome').value.trim();
+ let email=document.getElementById('cadEmail').value.trim();
+ let fone=document.getElementById('cadFone').value.trim();
+ if(!nome||!email){alert('Preenche nome e email');return;}
+ localStorage.setItem('plin_user',JSON.stringify({nome:nome,email:email,fone:fone,inicio:new Date().toISOString()}));
+ document.getElementById('nomeInput').value=nome;
+ document.getElementById('telaCadastro').style.display='none';
+ checarTeste();
+}
+function checarTeste(){
+ let user=JSON.parse(localStorage.getItem('plin_user')||'null');
+ if(!user){document.getElementById('telaCadastro').style.display='flex';return;}
+ let inicio=new Date(user.inicio);
+ let hoje=new Date();
+ let diasUsados=Math.floor((hoje-inicio)/86400000);
+ let diasRestantes=15-diasUsados;
+ if(diasRestantes<=0){document.getElementById('telaPlanos').style.display='flex';return;}
+ let banner=document.getElementById('bannerTeste');
+ banner.style.display='block';
+ if(diasUsados==0) banner.innerHTML=`Olá, ${user.nome}! Hoje é seu primeiro dia de teste. Faltam ${diasRestantes} dias.`;
+ else banner.innerHTML=`Olá, bem-vindo de volta ${user.nome}! Faltam ${diasRestantes} dias de teste.`;
+ document.getElementById('nomeInput').value=user.nome;
+}
+    function salvarCadastro(){
   let nome = document.getElementById('cadNome').value.trim();
   let email = document.getElementById('cadEmail').value.trim();
   let fone = document.getElementById('cadFone').value.trim();
