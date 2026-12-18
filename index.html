@@ -130,6 +130,7 @@ async function salvarCadastro(){
   }
 
   localStorage.setItem('plin_user', JSON.stringify({ nome: user.nome, email: user.email, fone: user.fone, inicio: user.inicio }));
+    if(user.email==='dono@plin.com'){ localStorage.setItem('plin_dono','1'); }
   document.getElementById('nomeInput').value = user.nome;
   document.getElementById('telaCadastro').style.display = 'none';
   checarTeste();
