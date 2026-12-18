@@ -507,7 +507,7 @@ document.getElementById('mesBalancoTxt').innerText=new Date().toLocaleString('pt
     let tag = x.tipo=='E' ? '<span class="tag tag-e">ENTROU</span>' : x.tipo=='M' ? '<span class="tag tag-m">MATERIAL</span>' : '<span class="tag tag-p">PESSOAL</span>';
     let sinal = x.tipo=='E' ? '+' : '-';
     let cor = x.tipo=='E' ? '#00ff88' : '#ff4444';
-    html+='<div><span>'+x.hora+' - '+tag+'<br>'+x.p+'</span><b style="color:'+cor+'">'+sinal+fmt(x.v)+'</b></div>';
+    html+='<div><span>'+x.hora+' - '+tag+'<br>'+x.p+'</span><b style="color:'+cor+'">'+sinal+fmt(x.v)+'</b>'+(x.foto?'<br><img src="'+x.foto+'" style="width:100%;max-width:200px;border-radius:10px;margin-top:6px">':'')+'</div>';
   });
   document.getElementById('historico').innerHTML=html;
   atualizarMensagemDia();
