@@ -462,10 +462,28 @@ function salvarPerfil(){
   document.getElementById('total').innerText=fmt(total);
   document.getElementById('qtd').innerText=qtd;
         document.getElementById('total').innerText=fmt(entrou);
-document.getElementById('totalSemana').innerText=fmt(entrou);
-document.getElementById('bEntrouMes').innerText=fmt(entrou);
-document.getElementById('bSaidaDiaMes').innerText=fmt(saiu);
-document.getElementById('bSobrouMes').innerText=fmt(entrou-saiu);
+let histFix = JSON.parse(localStorage.getItem('plin_historico')||'[]');
+let hojeFix = new Date(); hojeFix.setHours(0,0,0,0);
+let somaSemana = entrou;
+let somaMesE = entrou;
+let somaMesS = saiuMat + saiuPes;
+histFix.forEach(h=>{
+  let p = h.data.split('/');
+  let d = new Date(p[2], p[1]-1, p[0]);
+  let diff = Math.round((hojeFix - d)/86400000);
+  if(diff>0 && diff<7) somaSemana += h.entrou||0;
+  if(d.getMonth()===hojeFix.getMonth() && d.getFullYear()===hojeFix.getFullYear()){
+    somaMesE += h.entrou||0;
+    somaMesS += (h.saiuMat||0)+(h.saiuPes||0);
+  }
+});
+let recPago = 0;
+try{ recPago = recDados.contas.filter(c=>c.pagoMes===mesAtualStr()).reduce((s,c)=>s+c.v,0); }catch(e){}
+document.getElementById('totalSemana').innerText=fmt(somaSemana);
+document.getElementById('bEntrouMes').innerText=fmt(somaMesE);
+document.getElementById('bSaidaDiaMes').innerText=fmt(somaMesS);
+document.getElementById('bRecMes').innerText=fmt(recPago);
+document.getElementById('bSobrouMes').innerText=fmt(somaMesE - somaMesS - recPago);
 document.getElementById('mesBalancoTxt').innerText=new Date().toLocaleString('pt-BR',{month:'long'});
     localStorage.setItem('plin_dia',JSON.stringify({data:hojeStr,total,qtd,entrou,saiuMat,saiuPes,vendas,nome:document.getElementById('nomeInput').value,meta:document.getElementById('metaInput').value}));
   let meta=parseFloat(document.getElementById('metaInput').value)||200;
