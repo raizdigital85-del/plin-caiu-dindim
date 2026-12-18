@@ -70,7 +70,7 @@ input,select{width:100%;padding:15px;border-radius:10px;border:none;font-size:18
 </style>
 </head>
 <body>
-  <div id="telaCadastro "style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;padding:15px;box-sizing:border-box;">
+  <div id="telaCadastro" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;padding:15px;box-sizing:border-box;">
   <div style="background:#1a1a1a;width:100%;max-width:320px;padding:22px;border-radius:18px;border:2px solid #FFD700;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.7);">
     <div style="font-size:32px;">💰</div>
     <h2 style="color:#FFD700;font-size:19px;margin:8px 0 4px;">PLIN! CAIU DINDIM!</h2>
@@ -137,6 +137,7 @@ async function salvarCadastro(){
 
 async function checarTeste(){
   let salvo = JSON.parse(localStorage.getItem('plin_user') || 'null');
+    if(localStorage.getItem('plin_dono')==='1'){ document.getElementById('telaCadastro').style.display='none'; document.getElementById('telaPlanos').style.display='none'; return; }
   if(!salvo){ document.getElementById('telaCadastro').style.display = 'flex'; return; }
 
   // SEMPRE confere no servidor, não só no celular
