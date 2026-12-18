@@ -241,6 +241,15 @@ async function checarTeste(){
 <p style="text-align:left;font-size:13px;opacity:.8">Venda ou outro dinheiro que entrou no seu bolso</p>
 <input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate">
 <input type="number" id="valor" placeholder="Valor ex: 10">
+    <div id="areaFoto" style="display:none;margin-top:8px;text-align:left">
+  <label style="font-size:13px;font-weight:900">📸 Foto do que vendeu</label>
+  <input type="file" id="fotoVenda" accept="image/*" capture="camera" style="background:#111;color:#fff">
+  <img id="prevFoto" style="display:none;width:100%;border-radius:10px;margin-top:8px">
+</div>
+<div id="iscaFoto" style="display:none;margin-top:8px;background:#1a1a1a;border:1px dashed #FFD700;padding:10px;border-radius:10px;font-size:13px">
+  📸 Quer colocar foto do que vendeu? <b style="color:#FFD700">Assine e libere a foto!</b><br>
+  <a href="https://buy.stripe.com/9B6dR95XwcWPcfx76y9EI0c" target="_blank" style="color:#00ff88;font-weight:900">👑 ASSINAR AGORA</a>
+</div>
 <button class="btn btn-verde" onclick="vendeu()">💰 PLIN! ENTROU DINDIM!</button>
 
 <p style="text-align:left;font-weight:900;margin-top:20px">🟠 2 - SAIU GASTOS DO DIA</p>
@@ -508,7 +517,8 @@ function vendeu(){
   let v=parseFloat(document.getElementById('valor').value);
   if(!v){ alert('Coloca o valor, amigo!'); return; }
   total+=v; qtd++; entrou+=v;
-  vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E'});
+  vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E',foto: fotoTemp||''});
+fotoTemp=''; document.getElementById('prevFoto').style.display='none'; document.getElementById('fotoVenda').value='';
         // --- SOM FINAL: VENDA OU META ---
   try{
     let metaAtual = 300;
@@ -863,6 +873,30 @@ function tocarMeta(tipo) {
     new Audio(tipo + '.mp3').play();
   }, 800);
 }
+// FOTO SÓ PRA ASSINANTE - ISCA
+function isAssinante(){ return localStorage.getItem('plin_assinante')==='1'; }
+function atualizarFoto(){
+  let a = document.getElementById('areaFoto');
+  let i = document.getElementById('iscaFoto');
+  if(!a) return;
+  if(isAssinante()){ a.style.display='block'; i.style.display='none'; }
+  else { a.style.display='none'; i.style.display='block'; }
+}
+let fotoTemp = '';
+let elFoto = document.getElementById('fotoVenda');
+if(elFoto){
+  elFoto.addEventListener('change', function(){
+    let f = this.files[0]; if(!f) return;
+    let r = new FileReader();
+    r.onload = function(e){
+      fotoTemp = e.target.result;
+      let p = document.getElementById('prevFoto');
+      p.src = fotoTemp; p.style.display='block';
+    };
+    r.readAsDataURL(f);
+  });
+}
+atualizarFoto();
 </script>
 </body>
 </html>
