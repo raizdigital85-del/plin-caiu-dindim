@@ -245,7 +245,7 @@ async function checarTeste(){
 <label style="display:block; background:#25D366; color:white; text-align:center; padding:12px; border-radius:10px; font-weight:bold; margin-top:10px;">📷 ESCOLHER FOTO DO PRODUTO<input type="file" id="fotoProdutoInput" accept="image/*" style="display:none;"></label>
     <input type="text" id="nomeProdutoFoto" placeholder="Nome do produto - ex: Bolo" style="width:100%;padding:10px;margin-top:8px;border-radius:10px;border:0">
   <input type="number" id="valorProdutoFoto" placeholder="Valor - ex: 15" style="width:100%;padding:10px;margin-top:8px;border-radius:10px;border:0">
-  <button onclick="salvarProdutoFoto()" style="width:100%;padding:12px;margin-top:8px;background:#FFD700;border:0;border-radius:10px;font-weight:900">💾 SALVAR PRODUTO COM FOTO</button>
+<button type="button" onclick="salvarProdutoFoto();return false;" style="width:100%;padding:12px;background:#ffcc00;border:none;border-radius:12px;font-weight:900;margin-top:10px;">SALVAR PRODUTO COM FOTO</button>
 </div>
     <div id="iscaProdutos" style="display:none;max-width:420px;margin:15px auto;background:#1a1a1a;border:2px dashed #FFD700;padding:15px;border-radius:14px;text-align:center">
   <b style="font-size:16px">📦 Quer vender apertando só na foto?</b><br>
@@ -257,8 +257,8 @@ async function checarTeste(){
 <input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate">
 <input type="number" id="valor" placeholder="Valor ex: 10">
    <div id="blocoEscolherFoto" style="display:none;margin-bottom:10px">
-  <button onclick="mostrarProdutosFoto()" style="width:100%;padding:12px;background:#fff;border:2px solid #FFD700;border-radius:10px;font-weight:900">📸 ESCOLHER FOTO DO PRODUTO</button>
-  <div id="gradeProdutosFoto" style="display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"></div>
+<button type="button" onclick="mostrarProdutosFoto();return false;" style="width:100%;padding:12px;background:#fff;border:2px solid #FFD700;border-radius:10px;font-weight:900;">📸 MOSTRAR MEUS PRODUTOS COM FOTO</button>
+       <div id="gradeProdutosFoto" style="display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"></div>
 </div>
 
 <button class="btn btn-verde" onclick="vendeu()">💰 PLIN! ENTROU DINDIM!</button>
