@@ -239,7 +239,12 @@ async function checarTeste(){
 <div id="frase" class="frase">☀️ Bom dia, guerreiro do sol! Bora fazer a primeira venda e ouvir o PLIN!</div>
 
 <div style="max-width:420px;margin:0 auto">
-<p style="text-align:left;font-weight:900;margin-top:10px">🟢 1 - ENTROU DINHEIRO</p>
+<div id="iscaProdutos" style="display:none;max-width:420px;margin:15px auto;background:#1a1a1a;border:2px dashed #FFD700;padding:15px;border-radius:14px;text-align:center">
+  <b style="font-size:16px">📦 Quer vender apertando só na foto?</b><br>
+  <a href="https://buy.stripe.com/9B6dR95XwcWPcfx76y9EI0c" target="_blank" style="display:block;background:#FFD700;color:#000;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:10px;font-size:16px">👑 ASSINE AGORA E PONHA FOTO DOS SEUS PRODUTOS!</a>
+  <span style="font-size:13px;color:#ccc;display:block;margin-top:8px">Assine e personalize seu campo de venda para ter mais sucesso.</span>
+</div>
+    <p style="text-align:left;font-weight:900;margin-top:10px">🟢 1 - ENTROU DINHEIRO</p>
 <p style="text-align:left;font-size:13px;opacity:.8">Venda ou outro dinheiro que entrou no seu bolso</p>
 <input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate">
 <input type="number" id="valor" placeholder="Valor ex: 10">
@@ -900,5 +905,15 @@ if(elFoto){
 }
 atualizarFoto();
 </script>
+<script>// === MOSTRA ISCA PRODUTOS - INICIO ===
+function mostrarIscaProdutos(){
+  var isca = document.getElementById('iscaProdutos');
+  if(!isca) return;
+  if(isAssinante()){ isca.style.display='none'; }
+  else { isca.style.display='block'; }
+}
+setTimeout(mostrarIscaProdutos, 800);
+// === MOSTRA ISCA PRODUTOS - FIM ===
+    </script>
 </body>
 </html>
