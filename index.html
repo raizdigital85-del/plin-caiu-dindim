@@ -876,7 +876,7 @@ function tocarMeta(tipo) {
   }, 800);
 }
 // FOTO SÓ PRA ASSINANTE - ISCA
-function isAssinante(){ return localStorage.getItem('plin_assinante')==='1'; }
+function isAssinante(){ return localStorage.getItem('plin_assinante')==='1' || localStorage.getItem('plin_dono')==='1'; }
 function atualizarFoto(){
   let a = document.getElementById('areaFoto');
   let i = document.getElementById('iscaFoto');
