@@ -826,7 +826,7 @@ function renderHistorico(){
 function arquivarDia(d){
   if(!d || !d.data) return;
   if(histDias.find(x=>x.data===d.data)) return;
-  histDias.unshift({data:d.data,qtd:d.qtd||0,entrou:d.entrou||0,saiuMat:d.saiuMat||0,saiuPes:d.saiuPes||0});
+  histDias.unshift({data:d.data,qtd:d.qtd||0,entrou:d.entrou||0,saiuMat:d.saiuMat||0,saiuPes:d.saiuPes||0,vendas:d.vendas||vendas||[]});
   if(histDias.length>60) histDias=histDias.slice(0,60);
   localStorage.setItem('plin_historico', JSON.stringify(histDias));
 }
