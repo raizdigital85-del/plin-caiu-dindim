@@ -965,5 +965,39 @@ function atualizarBlocosFoto(){
 }
 setTimeout(atualizarBlocosFoto, 800);
 </script>
+<script>
+function salvarProdutoFoto(){
+  var inp=document.getElementById('fotoProdutoInput');
+  var f=inp && inp.files[0];
+  if(!f){ alert('Escolhe uma foto primeiro!'); return; }
+  var nome=document.getElementById('nomeProdutoFoto').value.trim()||'Produto';
+  var valor=document.getElementById('valorProdutoFoto').value||'0';
+  var r=new FileReader();
+  r.onload=function(e){
+    var lista=JSON.parse(localStorage.getItem('produtosFoto')||'[]');
+    lista.push({nome:nome, valor:valor, foto:e.target.result});
+    localStorage.setItem('produtosFoto', JSON.stringify(lista));
+    alert('Produto salvo! Valeu, chefão!');
+    mostrarProdutosFoto();
+  };
+  r.readAsDataURL(f);
+}
+function mostrarProdutosFoto(){
+  var g=document.getElementById('listaFotos'); if(!g) return;
+  var lista=JSON.parse(localStorage.getItem('produtosFoto')||'[]');
+  g.innerHTML=lista.map(function(p,i){
+    return '<div onclick="venderPorFoto('+i+')" style="width:110px;background:#222;border-radius:12px;padding:6px;text-align:center;color:white;"><img src="'+p.foto+'" style="width:100%;height:90px;object-fit:cover;border-radius:10px;"><br>'+p.nome+'<br>R$ '+p.valor+'</div>';
+  }).join('');
+}
+function venderPorFoto(i){
+  var lista=JSON.parse(localStorage.getItem('produtosFoto')||'[]');
+  var p=lista[i]; if(!p) return;
+  if(!confirm('Vender 1x '+p.nome+' por R$ '+p.valor+'?')) return;
+  var inp1=document.getElementById('produto'); if(inp1) inp1.value=p.nome;
+  var inp2=document.getElementById('valor'); if(inp2) inp2.value=p.valor;
+  alert('Agora aperta PLIN! ENTROU DINDIM pra lançar!');
+}
+mostrarProdutosFoto();
+</script>
 </body>
 </html>
