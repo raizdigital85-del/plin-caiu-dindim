@@ -239,7 +239,20 @@ async function checarTeste(){
 <div id="frase" class="frase">☀️ Bom dia, guerreiro do sol! Bora fazer a primeira venda e ouvir o PLIN!</div>
 
 <div style="max-width:420px;margin:0 auto">
-<div id="iscaProdutos" style="display:none;max-width:420px;margin:15px auto;background:#1a1a1a;border:2px dashed #FFD700;padding:15px;border-radius:14px;text-align:center">
+<div id="areaProdutosFoto" style="display:none;max-width:420px;margin:15px auto;background:#222;padding:15px;border-radius:14px;text-align:center">
+  <b style="font-size:16px">📸 MEUS PRODUTOS COM FOTO</b><br>
+  <span style="font-size:13px;color:#ccc">Cadastra uma vez, depois é só apertar na foto pra vender!</span>
+  <input type="file" id="fotoProdutoInput" accept="image/*" style="margin-top:10px;width:100%">
+  <input type="text" id="nomeProdutoFoto" placeholder="Nome do produto - ex: Bolo" style="width:100%;padding:10px;margin-top:8px;border-radius:10px;border:0">
+  <input type="number" id="valorProdutoFoto" placeholder="Valor - ex: 15" style="width:100%;padding:10px;margin-top:8px;border-radius:10px;border:0">
+  <button onclick="salvarProdutoFoto()" style="width:100%;padding:12px;margin-top:8px;background:#FFD700;border:0;border-radius:10px;font-weight:900">💾 SALVAR PRODUTO COM FOTO</button>
+</div>
+    <div id="iscaProdutos" style="display:none;max-width:420px;margin:15px auto;background:#1a1a1a;border:2px dashed #FFD700;padding:15px;border-radius:14px;text-align:center">
+  <b style="font-size:16px">📦 Quer vender apertando só na foto?</b><br>
+  <a href="https://buy.stripe.com/9B6dR95XwcWPcfx76y9EI0c" target="_blank" style="display:block;background:#FFD700;color:#000;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:10px;font-size:16px">👑 ASSINE AGORA E PONHA FOTO DOS SEUS PRODUTOS!</a>
+  <span style="font-size:13px;color:#ccc;display:block;margin-top:8px">Assine e personalize seu campo de venda para ter mais sucesso.</span>
+</div>
+    <div id="iscaProdutos" style="display:none;max-width:420px;margin:15px auto;background:#1a1a1a;border:2px dashed #FFD700;padding:15px;border-radius:14px;text-align:center">
   <b style="font-size:16px">📦 Quer vender apertando só na foto?</b><br>
   <a href="https://buy.stripe.com/9B6dR95XwcWPcfx76y9EI0c" target="_blank" style="display:block;background:#FFD700;color:#000;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:10px;font-size:16px">👑 ASSINE AGORA E PONHA FOTO DOS SEUS PRODUTOS!</a>
   <span style="font-size:13px;color:#ccc;display:block;margin-top:8px">Assine e personalize seu campo de venda para ter mais sucesso.</span>
@@ -248,6 +261,10 @@ async function checarTeste(){
 <p style="text-align:left;font-size:13px;opacity:.8">Venda ou outro dinheiro que entrou no seu bolso</p>
 <input type="text" id="produto" placeholder="O que vendeu? Ex: Água, Mate">
 <input type="number" id="valor" placeholder="Valor ex: 10">
+   <div id="blocoEscolherFoto" style="display:none;margin-bottom:10px">
+  <button onclick="mostrarProdutosFoto()" style="width:100%;padding:12px;background:#fff;border:2px solid #FFD700;border-radius:10px;font-weight:900">📸 ESCOLHER FOTO DO PRODUTO</button>
+  <div id="gradeProdutosFoto" style="display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"></div>
+</div>
     <div id="areaFoto" style="display:none;margin-top:8px;text-align:left">
   <label style="font-size:13px;font-weight:900">📸 Foto do que vendeu</label>
   <input type="file" id="fotoVenda" accept="image/*" capture="camera" style="background:#111;color:#fff">
@@ -915,5 +932,51 @@ function mostrarIscaProdutos(){
 setTimeout(mostrarIscaProdutos, 800);
 // === MOSTRA ISCA PRODUTOS - FIM ===
     </script>
+function getProdutosFoto(){ try{ return JSON.parse(localStorage.getItem('meusProdutosFoto')||'[]'); }catch(e){ return []; } }
+function salvarProdutoFoto(){
+  var file = document.getElementById('fotoProdutoInput').files[0];
+  var nome = document.getElementById('nomeProdutoFoto').value;
+  var valor = document.getElementById('valorProdutoFoto').value;
+  if(!file || !nome || !valor){ alert('Escolhe a foto, o nome e o valor!'); return; }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var lista = getProdutosFoto();
+    lista.push({nome:nome, valor:valor, foto:e.target.result});
+    localStorage.setItem('meusProdutosFoto', JSON.stringify(lista));
+    document.getElementById('nomeProdutoFoto').value='';
+    document.getElementById('valorProdutoFoto').value='';
+    document.getElementById('fotoProdutoInput').value='';
+    alert('Produto salvo! Valeu, chefão!');
+    mostrarProdutosFoto();
+  };
+  reader.readAsDataURL(file);
+}
+function mostrarProdutosFoto(){
+  var grade = document.getElementById('gradeProdutosFoto');
+  var lista = getProdutosFoto();
+  if(!lista.length){ alert('Nenhum produto com foto ainda! Cadastra lá em cima!'); return; }
+  grade.style.display='grid';
+  grade.innerHTML = lista.map(function(p,i){
+    return '<div onclick="venderPorFoto('+i+')" style="background:#fff;border-radius:10px;overflow:hidden;cursor:pointer"><img src="'+p.foto+'" style="width:100%;height:80px;object-fit:cover"><div style="padding:5px;font-size:12px;font-weight:900;color:#000">'+p.nome+'<br>R$ '+p.valor+'</div></div>';
+  }).join('');
+}
+function venderPorFoto(i){
+  var p = getProdutosFoto()[i];
+  if(!p) return;
+  document.getElementById('produto').value = p.nome;
+  document.getElementById('valor').value = p.valor;
+  vendeu();
+}
+function atualizarBlocosFoto(){
+  var ehAssinante = false;
+  try{ ehAssinante = isAssinante(); }catch(e){}
+  var area = document.getElementById('areaProdutosFoto');
+  var bloco = document.getElementById('blocoEscolherFoto');
+  var isca = document.getElementById('iscaProdutos');
+  if(area) area.style.display = ehAssinante ? 'block' : 'none';
+  if(bloco) bloco.style.display = ehAssinante ? 'block' : 'none';
+  if(isca) isca.style.display = ehAssinante ? 'none' : 'block';
+}
+setTimeout(atualizarBlocosFoto, 800);
 </body>
 </html>
