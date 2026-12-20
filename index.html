@@ -1050,10 +1050,19 @@ document.addEventListener('click', function(e){
   }
 });
 
-// === BOTAO NOVO - INICIO ===
+// === LAYOUT LIMPO + CAMERA + ZERAR - INICIO ===
 let fotoNova = '';
+let inputCamera = document.createElement('input');
+inputCamera.type = 'file'; inputCamera.accept = 'image/*'; inputCamera.capture = 'environment'; inputCamera.style.display = 'none';
+document.body.appendChild(inputCamera);
+inputCamera.addEventListener('change', function(){
+  if(!this.files[0]) return;
+  let l = new FileReader();
+  l.onload = function(e){ fotoNova = e.target.result; alert('📸 Foto da câmera guardada! Agora escreve nome e valor.'); };
+  l.readAsDataURL(this.files[0]);
+});
 document.addEventListener('change', function(e){
-  if(e.target && e.target.type === 'file' && e.target.files[0]){
+  if(e.target && e.target.type === 'file' && e.target.files[0] && e.target !== inputCamera){
     let l = new FileReader();
     l.onload = function(ev){ fotoNova = ev.target.result; };
     l.readAsDataURL(e.target.files[0]);
@@ -1061,29 +1070,79 @@ document.addEventListener('change', function(e){
 }, true);
 
 setTimeout(function(){
-  let velho = null;
+  // 1 - BOTAO CAMERA + ZERAR do lado do ESCOLHER
   document.querySelectorAll('button').forEach(function(b){
-    if(b.innerText.includes('SALVAR PRODUTO COM FOTO')) velho = b;
+    if(b.innerText.includes('ESCOLHER FOTO')){
+      if(!document.getElementById('btnCameraNova')){
+        let c = document.createElement('button'); c.id = 'btnCameraNova'; c.innerText = '📸 TIRAR FOTO (CÂMERA)';
+        c.style.cssText = 'background:#2196F3;color:white;padding:10px;width:100%;margin-top:5px;border:none;border-radius:8px;font-weight:bold;';
+        c.onclick = function(){ inputCamera.click(); };
+        b.parentNode.insertBefore(c, b.nextSibling);
+      }
+    }
+    if(b.innerText.includes('MOSTRAR MEUS PRODUTOS')){
+      if(!document.getElementById('btnZerar')){
+        let z = document.createElement('button'); z.id = 'btnZerar'; z.innerText = '🗑️ ZERAR TUDO (APAGAR PRODUTOS)';
+        z.style.cssText = 'background:#ff4444;color:white;padding:8px;width:100%;margin-top:5px;border:none;border-radius:8px;font-weight:bold;';
+        z.onclick = function(){ if(confirm('Apagar TODOS os produtos de teste?')){ localStorage.removeItem('produtos_com_foto'); localStorage.removeItem('produtos'); alert('Zerado! Pode cadastrar de novo.'); location.reload(); } };
+        b.parentNode.insertBefore(z, b.nextSibling);
+      }
+    }
   });
-  if(!velho) return;
-  let novo = velho.cloneNode(true);
-  velho.parentNode.replaceChild(novo, velho);
-  novo.onclick = function(){
-    let caixa = novo.parentElement;
-    let campos = caixa.querySelectorAll('input');
-    let nome = campos[1] ? campos[1].value.trim() : '';
-    let valor = campos[2] ? campos[2].value.trim() : '';
-    if(!nome){ let t = caixa.querySelectorAll('input[type="text"], input[type="number"]'); nome = t[0] ? t[0].value.trim() : ''; valor = t[1] ? t[1].value.trim() : ''; }
-    if(!nome || !valor){ alert('Preenche nome e valor!'); return; }
-    let lista = [];
-    try{ lista = JSON.parse(localStorage.getItem('produtos_com_foto') || '[]'); }catch(e){ lista = []; }
-    lista.push({ nome: nome, valor: valor, foto: fotoNova });
-    localStorage.setItem('produtos_com_foto', JSON.stringify(lista));
-    alert('✅ SALVO! ' + nome + ' - R$ ' + valor);
-    fotoNova = '';
-  };
+
+  // 2 - SALVAR NOVO (mata o velho)
+  let velho = null;
+  document.querySelectorAll('button').forEach(function(b){ if(b.innerText.includes('SALVAR PRODUTO COM FOTO')) velho = b; });
+  if(velho){
+    let novo = velho.cloneNode(true); velho.parentNode.replaceChild(novo, velho);
+    novo.onclick = function(){
+      let caixa = novo.parentElement;
+      let t = caixa.querySelectorAll('input[type="text"], input[type="number"]');
+      let nome = t[0] ? t[0].value.trim() : ''; let valor = t[1] ? t[1].value.trim() : '';
+      if(!nome || !valor){ alert('Preenche nome e valor!'); return; }
+      let lista = []; try{ lista = JSON.parse(localStorage.getItem('produtos_com_foto') || '[]'); }catch(e){ lista = []; }
+      lista.push({ nome: nome, valor: valor, foto: fotoNova });
+      localStorage.setItem('produtos_com_foto', JSON.stringify(lista));
+      alert('✅ SALVO! ' + nome + ' - R$ ' + valor); fotoNova = '';
+    };
+  }
+
+  // 3 - MOSTRAR LIMPO: fotinha pequena, clica e vende
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText.includes('MOSTRAR MEUS PRODUTOS')){
+      let novoM = b.cloneNode(true); b.parentNode.replaceChild(novoM, b);
+      novoM.onclick = function(){
+        let lista = []; try{ lista = JSON.parse(localStorage.getItem('produtos_com_foto') || '[]'); }catch(e){ lista = []; }
+        let area = document.getElementById('areaProdutosLimpa');
+        if(!area){ area = document.createElement('div'); area.id = 'areaProdutosLimpa'; novoM.parentNode.insertBefore(area, novoM.nextSibling); }
+        if(!lista.length){ area.innerHTML = '<p style="text-align:center">Nenhum produto ainda.</p>'; return; }
+        area.innerHTML = '';
+        lista.forEach(function(p){
+          let card = document.createElement('div');
+          card.style.cssText = 'display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ddd;border-radius:10px;padding:8px;margin:5px 0;cursor:pointer;';
+          card.innerHTML = '<img src="' + (p.foto || '') + '" style="width:55px;height:55px;object-fit:cover;border-radius:8px;background:#eee">' + '<div style="flex:1"><b>' + p.nome + '</b><br>R$ ' + p.valor + '</div><span>➡️</span>';
+          card.onclick = function(){
+            let inputs = document.querySelectorAll('input[type="text"], input[type="number"]');
+            // joga pro campo de venda: procura os campos de "O que vendeu"
+            let vendaNome = null, vendaValor = null;
+            document.querySelectorAll('input').forEach(function(inp){
+              if(inp.placeholder && inp.placeholder.toLowerCase().includes('vendeu')) vendaNome = inp;
+            });
+            if(vendaNome){ vendaNome.value = p.nome; }
+            // tenta achar o valor da venda: input depois do nome da venda
+            let todos = Array.from(document.querySelectorAll('input'));
+            let idx = todos.indexOf(vendaNome);
+            if(idx >= 0 && todos[idx+1]) todos[idx+1].value = p.valor;
+            alert('Selecionado: ' + p.nome + ' - Agora aperta PLIN!');
+            window.scrollTo({top:0, behavior:'smooth'});
+          };
+          area.appendChild(card);
+        });
+      };
+    }
+  });
 }, 500);
-// === BOTAO NOVO - FIM ===
+// === LAYOUT LIMPO + CAMERA + ZERAR - FIM ===
 </script>
 </body>
 </html>
