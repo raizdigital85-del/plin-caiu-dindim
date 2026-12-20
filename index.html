@@ -998,6 +998,58 @@ function venderPorFoto(i){
   alert('Agora aperta PLIN! ENTROU DINDIM pra lançar!');
 }
 mostrarProdutosFoto();
+// === CONSERTO BOTAO MOSTRAR PRODUTOS - INICIO ===
+function mostrarProdutosComFoto(){
+  // tenta achar os produtos salvos, em qualquer nome que a gente usou antes
+  let lista = [];
+  try{
+    lista = JSON.parse(localStorage.getItem('produtos_com_foto') || '[]');
+    if(!lista.length) lista = JSON.parse(localStorage.getItem('meus_produtos') || '[]');
+    if(!lista.length) lista = JSON.parse(localStorage.getItem('produtos') || '[]');
+  }catch(e){ lista = []; }
+
+  // tira a janelinha velha se já tiver uma
+  let velha = document.getElementById('janela-produtos');
+  if(velha) velha.remove();
+
+  let div = document.createElement('div');
+  div.id = 'janela-produtos';
+  div.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.95);z-index:99999;overflow-y:auto;padding:20px 15px;';
+
+  if(!lista.length){
+    div.innerHTML = '<h2 style="color:#fff;text-align:center">Nenhum produto salvo ainda</h2><p style="color:#ccc;text-align:center">Cadastra lá em cima e aperta SALVAR PRODUTO COM FOTO</p><button onclick="document.getElementById(\'janela-produtos\').remove()" style="background:#00ff88;border:none;padding:15px;width:100%;border-radius:12px;font-weight:900;margin-top:15px">FECHAR</button>';
+  } else {
+    let cards = lista.map(function(p, i){
+      let nome = p.nome || p.produto || 'Produto';
+      let valor = p.valor || p.preco || 0;
+      let foto = p.foto || p.imagem || p.img || '';
+      let img = foto ? '<img src="'+foto+'" style="width:100%;height:140px;object-fit:cover;border-radius:10px">' : '<div style="background:#333;padding:40px;text-align:center;border-radius:10px">📷 Sem foto</div>';
+      return '<div onclick="preencherVenda(\''+nome.replace(/'/g,'')+'\',\''+valor+'\')" style="background:#1a1a1a;border:2px solid #00ff88;border-radius:14px;padding:12px;margin:10px 0;cursor:pointer"><div>'+img+'</div><h3 style="color:#00ff88;margin:8px 0 2px">'+nome+'</h3><p style="color:#fff;font-weight:900">R$ '+valor+'</p><p style="color:#00ff88;font-size:13px">👆 APERTA PRA VENDER ESSE</p></div>';
+    }).join('');
+    div.innerHTML = '<h2 style="color:#fff;text-align:center">📷 MEUS PRODUTOS</h2><p style="color:#ccc;text-align:center">Aperta na foto pra vender na hora</p>' + cards + '<button onclick="document.getElementById(\'janela-produtos\').remove()" style="background:#ff3333;color:#fff;border:none;padding:15px;width:100%;border-radius:12px;font-weight:900;margin-top:10px">FECHAR</button>';
+  }
+  document.body.appendChild(div);
+}
+
+function preencherVenda(nome, valor){
+  // joga o nome e valor pros campos de venda de baixo
+  let campos = document.querySelectorAll('input');
+  campos.forEach(function(c){
+    if(c.placeholder && c.placeholder.toLowerCase().includes('vendeu')) c.value = nome;
+    if(c.placeholder && c.placeholder.toLowerCase().includes('valor ex: 10')) c.value = valor;
+  });
+  let j = document.getElementById('janela-produtos');
+  if(j) j.remove();
+  alert('✅ Escolhido: ' + nome + ' - R$ ' + valor + '\nAgora é só apertar PLIN! ENTROU DINDIM!');
+}
+
+// garante que o botão funciona mesmo se o onclick tiver errado
+document.addEventListener('click', function(e){
+  if(e.target && e.target.innerText && e.target.innerText.includes('MOSTRAR MEUS PRODUTOS')){
+    mostrarProdutosComFoto();
+  }
+});
+// === CONSERTO BOTAO MOSTRAR PRODUTOS - FIM ===
 </script>
 </body>
 </html>
