@@ -1149,6 +1149,41 @@ setTimeout(function(){
   botaoEscolher.parentNode.insertBefore(inputCam, btnTirar.nextSibling);
 }, 500);
 // === VOLTAR BOTAO TIRAR FOTO - FIM ===
+// === CONSERTO SALVAR PEGANDO CAMPO CERTO - INICIO ===
+function salvarProdutoForcado(){
+  // acha o botão SALVAR e pega SÓ os campos que estão perto dele, não os lá de cima
+  let botaoSalvar = null;
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText && b.innerText.includes('SALVAR PRODUTO COM FOTO')) botaoSalvar = b;
+  });
+  let container = botaoSalvar ? botaoSalvar.parentElement : document;
+  // sobe mais 1 nível pra garantir que pega os 2 campos do produto
+  if(container && container.parentElement) container = container.parentElement;
+
+  let campos = container.querySelectorAll('input[type="text"], input[type="number"], input:not([type])');
+  // filtra só os de texto/numero, ignora o de arquivo
+  let textos = [];
+  campos.forEach(function(c){ if(c.type !== 'file' && c.type !== 'hidden') textos.push(c); });
+
+  let nome = textos[0] ? textos[0].value.trim() : '';
+  let valor = textos[1] ? textos[1].value.trim() : '';
+
+  if(!nome){ alert('⚠️ Escreve o nome do produto primeiro! Ex: Slick TONABE 5g'); return; }
+  if(!valor){ alert('⚠️ Escreve o valor! Ex: 20'); return; }
+
+  let lista = [];
+  try{ lista = JSON.parse(localStorage.getItem('produtos_com_foto') || '[]'); }catch(e){ lista = []; }
+  lista.push({ nome: nome, valor: valor, foto: fotoTempProduto, produto: nome, preco: valor });
+  localStorage.setItem('produtos_com_foto', JSON.stringify(lista));
+  localStorage.setItem('meus_produtos', JSON.stringify(lista));
+  localStorage.setItem('produtos', JSON.stringify(lista));
+
+  alert('✅ SALVO! ' + nome + ' - R$ ' + valor + '\nAgora aperta MOSTRAR MEUS PRODUTOS que ele aparece!');
+  if(textos[0]) textos[0].value = '';
+  if(textos[1]) textos[1].value = '';
+  fotoTempProduto = '';
+}
+// === CONSERTO SALVAR PEGANDO CAMPO CERTO - FIM ===
 </script>
 </body>
 </html>
