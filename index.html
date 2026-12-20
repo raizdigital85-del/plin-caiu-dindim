@@ -1069,8 +1069,7 @@ document.addEventListener('click', function(e){
     <button id="btnZerar2" style="background:#ff4444;color:#fff;border:none;padding:8px;border-radius:8px;width:100%;margin-top:6px;font-weight:bold">🗑️ ZERAR TUDO</button>
     <h4 style="margin:14px 0 6px">📦 MEUS PRODUTOS - clica pra vender</h4>
     <div id="lista2"></div>
-  `;
-document.body.insertBefore(box, document.body.firstChild);
+  document.getElementById('abaDia').appendChild(box);
 let inpCam = document.createElement('input'); inpCam.type='file'; inpCam.accept='image/*'; inpCam.style.display='none';
     let inpGal = document.createElement('input'); inpGal.type='file'; inpGal.accept='image/*'; inpGal.style.display='none';
   document.body.appendChild(inpCam); document.body.appendChild(inpGal);
