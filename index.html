@@ -1070,8 +1070,7 @@ document.addEventListener('click', function(e){
     <h4 style="margin:14px 0 6px">📦 MEUS PRODUTOS - clica pra vender</h4>
     <div id="lista2"></div>
   `;
-  document.getElementById('produto').parentNode.parentNode.insertBefore(box, document.getElementById('produto').parentNode);
-
+document.body.insertBefore(box, document.body.firstChild);
 let inpCam = document.createElement('input'); inpCam.type='file'; inpCam.accept='image/*'; inpCam.style.display='none';
     let inpGal = document.createElement('input'); inpGal.type='file'; inpGal.accept='image/*'; inpGal.style.display='none';
   document.body.appendChild(inpCam); document.body.appendChild(inpGal);
