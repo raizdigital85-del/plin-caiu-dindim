@@ -261,7 +261,8 @@ async function checarTeste(){
        <div id="gradeProdutosFoto" style="display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"></div>
 </div>
 
-<button type="button" class="btn btn-verde" onclick="vendeu()">💰 PLIN! ENTROU DINDIM!</button>
+<button class="btn btn-verde" onclick="vendeu()">💰 PLIN! ENTROU DINDIM!</button>
+
 <p style="text-align:left;font-weight:900;margin-top:20px">🟠 2 - SAIU GASTOS DO DIA</p>
 <p style="text-align:left;font-size:13px;opacity:.8">Gelo, sacola, mercadoria pra revender</p>
 <input type="text" id="matDesc" placeholder="O que gastou? Ex: Gelo, Sacola">
@@ -528,7 +529,8 @@ function vendeu(){
   if(!v){ alert('Coloca o valor, amigo!'); return; }
   total+=v; qtd++; entrou+=v;
   vendas.unshift({p,v,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),tipo:'E',foto: fotoTemp||''});
-fotoTemp=''; var _pf=document.getElementById('prevFoto'); if(_pf) _pf.style.display='none'; var _fv=document.getElementById('fotoVenda'); if(_fv) _fv.value='';        // --- SOM FINAL: VENDA OU META ---
+fotoTemp=''; document.getElementById('prevFoto').style.display='none'; document.getElementById('fotoVenda').value='';
+        // --- SOM FINAL: VENDA OU META ---
   try{
     let metaAtual = 300;
     try{
@@ -1068,7 +1070,7 @@ document.addEventListener('click', function(e){
     <h4 style="margin:14px 0 6px">📦 MEUS PRODUTOS - clica pra vender</h4>
     <div id="lista2"></div>
   `;
-  document.body.insertBefore(box, document.body.firstChild);
+  document.getElementById('produto').parentNode.insertBefore(box, document.getElementById('produto'));
 
 let inpCam = document.createElement('input'); inpCam.type='file'; inpCam.accept='image/*'; inpCam.style.display='none';
     let inpGal = document.createElement('input'); inpGal.type='file'; inpGal.accept='image/*'; inpGal.style.display='none';
