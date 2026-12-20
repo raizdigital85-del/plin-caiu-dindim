@@ -1121,7 +1121,28 @@ document.addEventListener('click', function(e){
   }
   render();
 })();
-// === RAIZ NOVO LIMPO - FIM ===
+  // ESCONDE A PARTE VELHA DUPLICADA
+  setTimeout(function(){
+    document.querySelectorAll('button').forEach(function(b){
+      if(b.innerText.includes('SALVAR PRODUTO COM FOTO')){
+        let c = b.parentElement;
+        // sobe 2 níveis e esconde a caixa velha inteira
+        if(c && c.parentElement) c.parentElement.style.display = 'none';
+        if(c) c.style.display = 'none';
+      }
+    });
+    // ZERAR agora limpa TUDO, velho e novo
+    document.getElementById('btnZerar2').onclick = function(){
+      if(confirm('Apagar todos os produtos?')){
+        localStorage.removeItem('raiz_produtos_v2');
+        localStorage.removeItem('produtos_com_foto');
+        localStorage.removeItem('produtos');
+        localStorage.removeItem('meusProdutos');
+        location.reload(); alert('Zerado!');;
+      }
+    };
+  }, 800);
+    // === RAIZ NOVO LIMPO - FIM ===
 </script>
 </body>
 </html>
