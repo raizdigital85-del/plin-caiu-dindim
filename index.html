@@ -1073,26 +1073,25 @@ document.addEventListener('click', function(e){
   `;
   document.body.insertBefore(box, document.body.firstChild);
 
-  let inpCam = document.createElement('input'); inpCam.type='file'; inpCam.accept='image/*'; inpCam.capture='environment'; inpCam.style.display='none';
-  let inpGal = document.createElement('input'); inpGal.type='file'; inpGal.accept='image/*'; inpGal.style.display='none';
+let inpCam = document.createElement('input'); inpCam.type='file'; inpCam.accept='image/*'; inpCam.style.display='none';
+    let inpGal = document.createElement('input'); inpGal.type='file'; inpGal.accept='image/*'; inpGal.style.display='none';
   document.body.appendChild(inpCam); document.body.appendChild(inpGal);
 
 function lerFoto(file){
-  let r = new FileReader();
-  r.onload = function(e){
-    let img = new Image();
-    img.onload = function(){
-      let max = 600; let w = img.width, h = img.height;
-      if(w > max){ h = h * max / w; w = max; }
-      if(h > max){ w = w * max / h; h = max; }
-      let cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-      cv.getContext('2d').drawImage(img, 0, 0, w, h);
-      foto = cv.toDataURL('image/jpeg', 0.7);
-      document.getElementById('prevFoto').innerHTML = '<img src="'+foto+'" style="width:100%;height:100%;object-fit:cover">';
-    };
-    img.src = e.target.result;
+  if(!file) return;
+  let url = URL.createObjectURL(file);
+  let img = new Image();
+  img.onload = function(){
+    let max = 800, w = img.width, h = img.height;
+    if(w > max){ h = h * max / w; w = max; }
+    if(h > max){ w = w * max / h; h = max; }
+    let cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(img, 0, 0, w, h);
+    foto = cv.toDataURL('image/jpeg', 0.8);
+    document.getElementById('prevFoto').innerHTML = '<img src="'+foto+'" style="width:100%;height:100%;object-fit:cover">';
+    URL.revokeObjectURL(url);
   };
-  r.readAsDataURL(file);
+  img.src = url;
 }
   inpCam.onchange = function(){ if(this.files[0]) lerFoto(this.files[0]); };
   inpGal.onchange = function(){ if(this.files[0]) lerFoto(this.files[0]); };
