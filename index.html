@@ -1050,6 +1050,62 @@ document.addEventListener('click', function(e){
   }
 });
 // === CONSERTO BOTAO MOSTRAR PRODUTOS - FIM ===
+// === CONSERTO BOTAO SALVAR - INICIO ===
+let fotoTempProduto = '';
+
+function acharCampoSalvar(tipo){
+  let inputs = document.querySelectorAll('input');
+  // pega os campos da parte de MEUS PRODUTOS, que são os 2 primeiros de texto lá em cima
+  let textos = [];
+  inputs.forEach(function(i){
+    if(i.type === 'text' || i.type === '' || i.type === 'number') textos.push(i);
+  });
+  // no teu app: 1º texto = nome do produto, 2º = valor
+  if(tipo === 'nome') return textos[0];
+  if(tipo === 'valor') return textos[1];
+  return null;
+}
+
+function salvarProdutoForcado(){
+  let campoNome = acharCampoSalvar('nome');
+  let campoValor = acharCampoSalvar('valor');
+  let nome = campoNome ? campoNome.value.trim() : '';
+  let valor = campoValor ? campoValor.value.trim() : '';
+
+  if(!nome){ alert('⚠️ Escreve o nome do produto primeiro! Ex: Slick TONABE 5g'); return; }
+  if(!valor){ alert('⚠️ Escreve o valor! Ex: 20'); return; }
+
+  let lista = [];
+  try{ lista = JSON.parse(localStorage.getItem('produtos_com_foto') || '[]'); }catch(e){ lista = []; }
+
+  // se já tem foto escolhida, salva com ela. Se não, salva sem foto mesmo
+  lista.push({ nome: nome, valor: valor, foto: fotoTempProduto, produto: nome, preco: valor });
+  localStorage.setItem('produtos_com_foto', JSON.stringify(lista));
+  localStorage.setItem('meus_produtos', JSON.stringify(lista));
+  localStorage.setItem('produtos', JSON.stringify(lista));
+
+  alert('✅ SALVO! ' + nome + ' - R$ ' + valor + '\nAgora aperta MOSTRAR MEUS PRODUTOS que ele aparece!');
+  if(campoNome) campoNome.value = '';
+  if(campoValor) campoValor.value = '';
+  fotoTempProduto = '';
+}
+
+// quando escolher a foto, guarda ela na memória
+document.addEventListener('change', function(e){
+  if(e.target && e.target.type === 'file'){
+    let leitor = new FileReader();
+    leitor.onload = function(ev){ fotoTempProduto = ev.target.result; };
+    if(e.target.files[0]) leitor.readAsDataURL(e.target.files[0]);
+  }
+});
+
+// liga o botão amarelo na marra
+document.addEventListener('click', function(e){
+  if(e.target && e.target.innerText && e.target.innerText.includes('SALVAR PRODUTO COM FOTO')){
+    salvarProdutoForcado();
+  }
+});
+// === CONSERTO BOTAO SALVAR - FIM ===
 </script>
 </body>
 </html>
