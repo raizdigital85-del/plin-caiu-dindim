@@ -1077,11 +1077,23 @@ document.addEventListener('click', function(e){
   let inpGal = document.createElement('input'); inpGal.type='file'; inpGal.accept='image/*'; inpGal.style.display='none';
   document.body.appendChild(inpCam); document.body.appendChild(inpGal);
 
-  function lerFoto(file){
-    let r = new FileReader();
-    r.onload = function(e){ foto = e.target.result; document.getElementById('prevFoto').innerHTML = '<img src="'+foto+'" style="width:100%;height:100%;object-fit:cover">'; };
-    r.readAsDataURL(file);
-  }
+function lerFoto(file){
+  let r = new FileReader();
+  r.onload = function(e){
+    let img = new Image();
+    img.onload = function(){
+      let max = 600; let w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      if(h > max){ w = w * max / h; h = max; }
+      let cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      foto = cv.toDataURL('image/jpeg', 0.7);
+      document.getElementById('prevFoto').innerHTML = '<img src="'+foto+'" style="width:100%;height:100%;object-fit:cover">';
+    };
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
   inpCam.onchange = function(){ if(this.files[0]) lerFoto(this.files[0]); };
   inpGal.onchange = function(){ if(this.files[0]) lerFoto(this.files[0]); };
   document.getElementById('btnCam2').onclick = function(){ inpCam.click(); };
