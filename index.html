@@ -1184,6 +1184,68 @@ function salvarProdutoForcado(){
   fotoTempProduto = '';
 }
 // === CONSERTO SALVAR PEGANDO CAMPO CERTO - FIM ===
+// === CONSERTO FINAL FOTO + SALVAR - INICIO ===
+window.fotoSalvaFinal = window.fotoSalvaFinal || '';
+
+// 1. Guarda a foto em TODO lugar, não deixa apagar
+document.addEventListener('change', function(e){
+  if(e.target && e.target.type === 'file' && e.target.files && e.target.files[0]){
+    let leitor = new FileReader();
+    leitor.onload = function(ev){
+      window.fotoSalvaFinal = ev.target.result;
+      fotoTempProduto = ev.target.result;
+      console.log('foto guardada');
+    };
+    leitor.readAsDataURL(e.target.files[0]);
+  }
+}, true);
+
+// 2. Recria o botão azul TIRAR FOTO se ele sumir
+setInterval(function(){
+  if(document.getElementById('btn-tirar-foto')) return;
+  let botaoEscolher = null;
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText && b.innerText.includes('ESCOLHER FOTO DO PRODUTO')) botaoEscolher = b;
+  });
+  if(!botaoEscolher) return;
+  let btn = document.createElement('button');
+  btn.id = 'btn-tirar-foto';
+  btn.innerText = '📷 TIRAR FOTO NA HORA';
+  btn.style.cssText = 'background:#00ccff;color:#000;padding:14px;width:100%;border:none;border-radius:12px;font-weight:900;margin-top:8px;cursor:pointer;font-size:15px;';
+  let inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture','environment'); inp.style.display = 'none';
+  btn.onclick = function(){ inp.click(); };
+  botaoEscolher.parentNode.insertBefore(btn, botaoEscolher.nextSibling);
+  botaoEscolher.parentNode.insertBefore(inp, btn.nextSibling);
+}, 1000);
+
+// 3. SALVAR novo - salva MESMO se a foto sumiu da tela
+function salvarProdutoForcado(){
+  let botaoSalvar = null;
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.innerText && b.innerText.includes('SALVAR PRODUTO COM FOTO')) botaoSalvar = b;
+  });
+  let container = botaoSalvar ? botaoSalvar.parentElement : document;
+  if(container && container.parentElement) container = container.parentElement;
+  let textos = [];
+  container.querySelectorAll('input').forEach(function(c){ if(c.type !== 'file' && c.type !== 'hidden') textos.push(c); });
+  let nome = textos[0] ? textos[0].value.trim() : '';
+  let valor = textos[1] ? textos[1].value.trim() : '';
+  if(!nome){ alert('⚠️ Escreve o nome!'); return; }
+  if(!valor){ alert('⚠️ Escreve o valor!'); return; }
+  let fotoUsar = window.fotoSalvaFinal || fotoTempProduto || '';
+  let lista = [];
+  try{ lista = JSON.parse(localStorage.getItem('produtos_com_foto') || '[]'); }catch(e){ lista = []; }
+  lista.push({ nome: nome, valor: valor, foto: fotoUsar, produto: nome, preco: valor });
+  localStorage.setItem('produtos_com_foto', JSON.stringify(lista));
+  localStorage.setItem('meus_produtos', JSON.stringify(lista));
+  localStorage.setItem('produtos', JSON.stringify(lista));
+  alert('✅ SALVO! ' + nome + ' - R$ ' + valor);
+  if(textos[0]) textos[0].value = '';
+  if(textos[1]) textos[1].value = '';
+  window.fotoSalvaFinal = ''; fotoTempProduto = '';
+}
+// === CONSERTO FINAL FOTO + SALVAR - FIM ===
 </script>
 </body>
 </html>
