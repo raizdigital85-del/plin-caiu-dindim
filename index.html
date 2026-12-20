@@ -1151,6 +1151,21 @@ function lerFoto(file){
   }, 800);
     // === RAIZ NOVO LIMPO - FIM ===
 document.querySelectorAll('button').forEach(b=>b.type='button');
-</script>
+document.querySelectorAll('button').forEach(b=>{
+if(b.innerText.includes('SALVAR PRODUTO')){
+b.onclick=function(e){
+if(e)e.preventDefault();
+var n=document.getElementById('inpNome2').value.trim();
+var v=document.getElementById('inpVal2').value.trim();
+if(!n||!v){alert('Coloca nome e valor');return;}
+var k='plin_produtos2';
+var arr=[];
+try{arr=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){arr=[]}
+arr.push({n:n,v:v,f:''});
+localStorage.setItem(k,JSON.stringify(arr));
+localStorage.setItem('produtos2',JSON.stringify(arr));
+alert('Salvo!');
+location.reload();
+};}});</script>
 </body>
 </html>
