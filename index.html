@@ -1032,15 +1032,20 @@ function mostrarProdutosComFoto(){
 }
 
 function preencherVenda(nome, valor){
-  // joga o nome e valor pros campos de venda de baixo
+  window.produtoSelecionado = {nome: nome, valor: valor};
   let campos = document.querySelectorAll('input');
   campos.forEach(function(c){
     if(c.placeholder && c.placeholder.toLowerCase().includes('vendeu')) c.value = nome;
-    if(c.placeholder && c.placeholder.toLowerCase().includes('valor ex: 10')) c.value = valor;
+    if(c.placeholder && c.placeholder.toLowerCase().includes('valor')) c.value = valor;
   });
+  let n1 = document.getElementById('nomeInput'); if(n1) n1.value = nome;
+  let v1 = document.getElementById('valorInput'); if(v1) v1.value = valor;
+  let n2 = document.getElementById('nomeVenda'); if(n2) n2.value = nome;
+  let v2 = document.getElementById('valorVenda'); if(v2) v2.value = valor;
   let j = document.getElementById('janela-produtos');
   if(j) j.remove();
   alert('✅ Escolhido: ' + nome + ' - R$ ' + valor + '\nAgora é só apertar PLIN! ENTROU DINDIM!');
+  window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
 }
 
 // garante que o botão funciona mesmo se o onclick tiver errado
