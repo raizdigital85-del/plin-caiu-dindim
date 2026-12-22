@@ -929,7 +929,10 @@ return '<div onclick="venderFotoProd('+i+')" style="display:flex;gap:10px;align-
      }).join('');
 }                      renderFotoProd();
 </script>
-<script>
+let listaFoto = document.getElementById('fotoLista');
+let btnVendeu = document.querySelector('button[onclick="vendeu()"]');
+if(listaFoto && btnVendeu) btnVendeu.after(listaFoto);
+    <script>
 let blocoFoto = document.getElementById('fotoNome').parentElement;
 let fraseEl = document.getElementById('frase');
 if(blocoFoto && fraseEl) fraseEl.after(blocoFoto);
