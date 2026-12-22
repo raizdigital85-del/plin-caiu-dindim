@@ -924,7 +924,7 @@ vendeu();
   if(!lista.length){ el.innerHTML='Nenhum produto com foto ainda.'; return; }
   el.innerHTML = lista.map((p,i)=>{
     let img = p.f ? '<img src="'+p.f+'" style="width:60px;height:60px;object-fit:cover;border-radius:8px">' : '<div style="width:60px;height:60px;background:#333;border-radius:8px;display:flex;align-items:center;justify-content:center">📦</div>';
-return '<div onclick="venderFotoProd('+i+')" style="display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid #333">'+img+'<div style="flex:1;text-align:left"><b>'+p.n+'</b><br>R$ '+p.v+'</div><button onclick="event.stopPropagation();apagarFotoProd('+i+')" style="background:#ff4444;color:#fff;border:none;border-radius:6px;padding:6px 10px">X</button></div>';}
+return '<div onclick="venderFotoProd('+i+')" style="display:flex;gap:10px;align-items:center;padding:8px;border-bottom:1px solid #333">'+img+'<div style="flex:1;text-align:left"><b>'+p.n+'</b><br>R$ '+p.v+'</div><button onclick="event.stopPropagation();apagarFotoProd('+i+')" style="background:#ff4444;color:#fff;border:none;border-radius:6px;padding:6px 10px">X</button></div>';
 
      }).join('');
 }                      renderFotoProd();
